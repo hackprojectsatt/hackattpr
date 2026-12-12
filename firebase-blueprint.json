@@ -1,0 +1,320 @@
+{
+  "entities": {
+    "UserAccount": {
+      "title": "UserAccount",
+      "description": "Public account metadata for a SCALE MAP user. PII and roles are isolated in separate collections.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "accountType": { "type": "string", "enum": ["student", "organization"] },
+        "onboardingCompleted": { "type": "boolean" },
+        "preferredTheme": { "type": "string", "enum": ["dark", "midnight"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "accountType", "onboardingCompleted", "createdAt", "updatedAt"]
+    },
+    "UserPrivateInfo": {
+      "title": "UserPrivateInfo",
+      "description": "Isolated private PII record for a user (email, notification settings).",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "maxLength": 254 },
+        "emailNotifications": { "type": "boolean" },
+        "weeklyDigest": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "createdAt", "updatedAt"]
+    },
+    "StudentProfile": {
+      "title": "StudentProfile",
+      "description": "Comprehensive student onboarding profile used for Gemini AI roadmap analysis.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "fullName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "age": { "type": "integer" },
+        "country": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "city": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "educationLevel": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "institution": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "interests": { "type": "array" },
+        "skills": { "type": "array" },
+        "experienceProjects": { "type": "string", "maxLength": 3000 },
+        "careerAmbitions": { "type": "string", "minLength": 2, "maxLength": 1500 },
+        "longTermGoals": { "type": "string", "minLength": 2, "maxLength": 1500 },
+        "weeklyHours": { "type": "integer" },
+        "budget": { "type": "string", "maxLength": 120 },
+        "learningStyle": { "type": "string", "maxLength": 120 },
+        "challenges": { "type": "string", "maxLength": 2000 },
+        "resourcesAvailable": { "type": "string", "maxLength": 2000 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "fullName", "country", "city", "educationLevel", "careerAmbitions", "weeklyHours", "createdAt", "updatedAt"]
+    },
+    "Roadmap": {
+      "title": "Roadmap",
+      "description": "AI-generated personalized student career and life roadmap.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 2, "maxLength": 180 },
+        "executiveSummary": { "type": "string", "maxLength": 4000 },
+        "situationAnalysis": { "type": "string", "maxLength": 4000 },
+        "careerDirections": { "type": "array" },
+        "missingSkills": { "type": "array" },
+        "shortTermGoals": { "type": "array" },
+        "mediumTermGoals": { "type": "array" },
+        "longTermGoals": { "type": "array" },
+        "weeklyTasks": { "type": "array" },
+        "skillsToLearn": { "type": "array" },
+        "projectsToBuild": { "type": "array" },
+        "recommendedOrganizations": { "type": "array" },
+        "recommendedOpportunities": { "type": "array" },
+        "recommendedCourses": { "type": "array" },
+        "status": { "type": "string", "enum": ["active", "archived"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "title", "executiveSummary", "status", "createdAt", "updatedAt"]
+    },
+    "RoadmapMilestone": {
+      "title": "RoadmapMilestone",
+      "description": "Interactive milestone node within a student's Life Map.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "roadmapId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "orderIndex": { "type": "integer" },
+        "phase": { "type": "string", "enum": ["current", "short_term", "medium_term", "long_term"] },
+        "title": { "type": "string", "minLength": 2, "maxLength": 180 },
+        "description": { "type": "string", "maxLength": 2000 },
+        "whyRelevant": { "type": "string", "maxLength": 1500 },
+        "targetDate": { "type": "string", "maxLength": 64 },
+        "status": { "type": "string", "enum": ["not_started", "in_progress", "completed"] },
+        "tasks": { "type": "array" },
+        "resources": { "type": "array" },
+        "relatedOrgs": { "type": "array" },
+        "relatedCourses": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "roadmapId", "ownerId", "orderIndex", "phase", "title", "status", "createdAt", "updatedAt"]
+    },
+    "Organization": {
+      "title": "Organization",
+      "description": "Organization, community, incubator, or institution registered or curated on SCALE MAP.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 2, "maxLength": 180 },
+        "category": { "type": "string", "enum": ["incubator", "community", "university", "nonprofit", "accelerator", "training_center"] },
+        "description": { "type": "string", "minLength": 10, "maxLength": 3000 },
+        "country": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "city": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "address": { "type": "string", "maxLength": 300 },
+        "website": { "type": "string", "maxLength": 500 },
+        "placeId": { "type": "string", "maxLength": 200 },
+        "lat": { "type": "number" },
+        "lng": { "type": "number" },
+        "verificationStatus": { "type": "string", "enum": ["pending", "verified", "rejected"] },
+        "isDemo": { "type": "boolean" },
+        "sourceLinks": { "type": "array" },
+        "researchDate": { "type": "string", "maxLength": 64 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "name", "category", "description", "country", "city", "verificationStatus", "isDemo", "createdAt", "updatedAt"]
+    },
+    "Course": {
+      "title": "Course",
+      "description": "Course or training module (internal demo workspace or external real course).",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "orgId": { "type": "string", "maxLength": 128 },
+        "title": { "type": "string", "minLength": 2, "maxLength": 180 },
+        "provider": { "type": "string", "minLength": 2, "maxLength": 150 },
+        "category": { "type": "string", "maxLength": 100 },
+        "level": { "type": "string", "enum": ["Beginner", "Intermediate", "Advanced"] },
+        "durationHours": { "type": "number" },
+        "description": { "type": "string", "maxLength": 3000 },
+        "externalUrl": { "type": "string", "maxLength": 500 },
+        "isInternal": { "type": "boolean" },
+        "isDemo": { "type": "boolean" },
+        "status": { "type": "string", "enum": ["pending", "published", "archived"] },
+        "modules": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "title", "provider", "level", "isInternal", "isDemo", "status", "createdAt", "updatedAt"]
+    },
+    "Opportunity": {
+      "title": "Opportunity",
+      "description": "Scholarship, internship, competition, incubator cohort, or grant opportunity.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "orgId": { "type": "string", "maxLength": 128 },
+        "organizationName": { "type": "string", "minLength": 2, "maxLength": 180 },
+        "title": { "type": "string", "minLength": 2, "maxLength": 180 },
+        "type": { "type": "string", "enum": ["internship", "scholarship", "competition", "incubator", "fellowship", "grant"] },
+        "description": { "type": "string", "maxLength": 3000 },
+        "location": { "type": "string", "maxLength": 200 },
+        "eligibility": { "type": "string", "maxLength": 1500 },
+        "deadline": { "type": "string", "maxLength": 80 },
+        "applicationInstructions": { "type": "string", "maxLength": 2000 },
+        "officialUrl": { "type": "string", "maxLength": 500 },
+        "sourceLinks": { "type": "array" },
+        "researchDate": { "type": "string", "maxLength": 64 },
+        "isDemo": { "type": "boolean" },
+        "verificationStatus": { "type": "string", "enum": ["pending", "verified", "rejected"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "organizationName", "title", "type", "verificationStatus", "isDemo", "createdAt", "updatedAt"]
+    },
+    "Application": {
+      "title": "Application",
+      "description": "Student inquiry or application submitted to a registered organization or opportunity.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "studentId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "orgId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "orgOwnerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "opportunityId": { "type": "string", "maxLength": 128 },
+        "applicantName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "message": { "type": "string", "minLength": 5, "maxLength": 3000 },
+        "portfolioUrl": { "type": "string", "maxLength": 500 },
+        "status": { "type": "string", "enum": ["submitted", "reviewing", "accepted", "declined"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "studentId", "orgId", "orgOwnerId", "applicantName", "message", "status", "createdAt", "updatedAt"]
+    },
+    "LearningProgress": {
+      "title": "LearningProgress",
+      "description": "Tracks completed lessons, quiz scores, and assignment submissions per student and course.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 200, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "courseId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "completedLessonIds": { "type": "array" },
+        "quizScores": { "type": "object" },
+        "assignments": { "type": "array" },
+        "progressPercent": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "courseId", "completedLessonIds", "progressPercent", "createdAt", "updatedAt"]
+    },
+    "SavedResearch": {
+      "title": "SavedResearch",
+      "description": "Saved Google Search grounded research snapshots for a student.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "query": { "type": "string", "minLength": 2, "maxLength": 300 },
+        "category": { "type": "string", "maxLength": 80 },
+        "results": { "type": "array" },
+        "groundingSources": { "type": "array" },
+        "researchDate": { "type": "string", "maxLength": 64 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "query", "category", "results", "researchDate", "createdAt"]
+    },
+    "Report": {
+      "title": "Report",
+      "description": "Moderation or accuracy report submitted by users for admin review.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "reporterId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "targetType": { "type": "string", "enum": ["organization", "course", "opportunity", "other"] },
+        "targetId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "reason": { "type": "string", "minLength": 5, "maxLength": 2000 },
+        "status": { "type": "string", "enum": ["open", "resolved", "dismissed"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "reporterId", "targetType", "targetId", "reason", "status", "createdAt", "updatedAt"]
+    },
+    "AdminRole": {
+      "title": "AdminRole",
+      "description": "Explicit admin allowlist record keyed by Firebase Auth UID.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "maxLength": 254 },
+        "grantedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "grantedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserAccount" },
+      "description": "Public account metadata per user"
+    },
+    "/users/{userId}/private/{docId}": {
+      "schema": { "$ref": "#/entities/UserPrivateInfo" },
+      "description": "Isolated private PII and notification settings"
+    },
+    "/studentProfiles/{userId}": {
+      "schema": { "$ref": "#/entities/StudentProfile" },
+      "description": "Student onboarding profile"
+    },
+    "/roadmaps/{roadmapId}": {
+      "schema": { "$ref": "#/entities/Roadmap" },
+      "description": "Personalized AI life roadmaps"
+    },
+    "/roadmaps/{roadmapId}/milestones/{milestoneId}": {
+      "schema": { "$ref": "#/entities/RoadmapMilestone" },
+      "description": "Interactive milestones belonging to a roadmap"
+    },
+    "/organizations/{orgId}": {
+      "schema": { "$ref": "#/entities/Organization" },
+      "description": "Organizations, communities, incubators, and institutions"
+    },
+    "/courses/{courseId}": {
+      "schema": { "$ref": "#/entities/Course" },
+      "description": "Courses and internal demo learning modules"
+    },
+    "/opportunities/{oppId}": {
+      "schema": { "$ref": "#/entities/Opportunity" },
+      "description": "Scholarships, internships, competitions, and incubator cohorts"
+    },
+    "/applications/{appId}": {
+      "schema": { "$ref": "#/entities/Application" },
+      "description": "Student applications and inquiries to organizations"
+    },
+    "/learningProgress/{progressId}": {
+      "schema": { "$ref": "#/entities/LearningProgress" },
+      "description": "Student progress per course"
+    },
+    "/savedResearch/{researchId}": {
+      "schema": { "$ref": "#/entities/SavedResearch" },
+      "description": "Saved Google Search grounded research snapshots"
+    },
+    "/reports/{reportId}": {
+      "schema": { "$ref": "#/entities/Report" },
+      "description": "Moderation and content accuracy reports"
+    },
+    "/admins/{userId}": {
+      "schema": { "$ref": "#/entities/AdminRole" },
+      "description": "Admin role assignment documents"
+    }
+  }
+}

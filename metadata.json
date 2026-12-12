@@ -1,0 +1,6 @@
+{
+  "name": "SCALE MAP",
+  "description": "Discover your direction. Map your future. Take action. AI-powered student career and life-path discovery platform.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

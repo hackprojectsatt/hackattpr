@@ -1,0 +1,82 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+    --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+    --stitch-canvas: #060a16;
+    --stitch-panel: #0b1222;
+    --stitch-card: #0d1528;
+    --stitch-elevated: #111b33;
+    --stitch-border: rgba(148, 163, 184, 0.13);
+    --stitch-border-strong: rgba(148, 163, 184, 0.22);
+    --stitch-accent: #2563eb;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--stitch-canvas);
+    color: #f1f5f9;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-image:
+      radial-gradient(ellipse 80% 45% at 50% -10%, rgba(37, 99, 235, 0.12), transparent 70%),
+      radial-gradient(ellipse 50% 35% at 88% 8%, rgba(124, 58, 237, 0.08), transparent 65%);
+    background-attachment: fixed;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-mono, .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid rgba(59, 130, 246, 0.7);
+    outline-offset: 2px;
+  }
+}
+
+.surface-card {
+  background-color: var(--stitch-card);
+  border: 1px solid var(--stitch-border);
+}
+
+.surface-elevated {
+  background-color: var(--stitch-elevated);
+  border: 1px solid var(--stitch-border-strong);
+}
+
+.stitch-panel {
+  background: linear-gradient(180deg, rgba(17, 27, 51, 0.72) 0%, rgba(13, 21, 40, 0.92) 100%);
+  border: 1px solid var(--stitch-border);
+}
+
+.stitch-divider {
+  border-color: rgba(148, 163, 184, 0.11);
+}
+
+.transition-smooth {
+  transition-property: color, background-color, border-color, opacity, transform;
+  transition-duration: 180ms;
+  transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .transition-smooth {
+    transition-duration: 0.01ms;
+  }
+}
