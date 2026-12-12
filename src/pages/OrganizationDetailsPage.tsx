@@ -36,7 +36,7 @@ export function OrganizationDetailsPage({
 
   if (!organization) {
     return (
-      <div className="surface-card rounded-xl p-8 max-w-lg mx-auto text-center space-y-4">
+      <div className="surface-card rounded-2xl p-8 max-w-lg mx-auto text-center space-y-4">
         <h2 className="font-display text-lg font-semibold text-white">
           No Organization Selected
         </h2>
@@ -137,7 +137,7 @@ export function OrganizationDetailsPage({
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         <div className="lg:col-span-7 space-y-6">
-          <div className="surface-card rounded-xl p-6 sm:p-8 space-y-4">
+          <div className="surface-card rounded-2xl p-6 sm:p-8 space-y-4">
             <div className="text-xs text-slate-400 flex flex-wrap items-center gap-2">
               <span className="capitalize">{organization.category.replace('_', ' ')}</span>
               <span aria-hidden="true">·</span>
@@ -232,7 +232,7 @@ export function OrganizationDetailsPage({
           </div>
 
           {hasCoordinates && MAPS_API_KEY && (
-            <div className="surface-card rounded-xl overflow-hidden">
+            <div className="surface-card rounded-2xl overflow-hidden">
               <APIProvider apiKey={MAPS_API_KEY} language="en" region="US">
                 <div className="w-full h-[300px]">
                   <GoogleMap
@@ -256,7 +256,7 @@ export function OrganizationDetailsPage({
         </div>
 
         {/* Student Inquiry Form */}
-        <div className="lg:col-span-5 surface-card rounded-xl p-6 space-y-4">
+        <div className="lg:col-span-5 surface-card rounded-2xl p-6 space-y-4">
           <h3 className="font-display text-lg font-semibold text-white">
             Connect or Apply to Organization
           </h3>

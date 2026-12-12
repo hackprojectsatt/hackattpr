@@ -95,7 +95,7 @@ export function ProgressTrackingPage({ onNavigate }: ProgressTrackingPageProps) 
 
   return (
     <div className="space-y-8">
-      <div className="space-y-1">
+      <div className="stitch-panel rounded-2xl p-6 space-y-1">
         <h2 className="font-display text-2xl font-bold text-white">Progress Tracking</h2>
         <p className="text-sm text-slate-400">
           Consolidated completion across your Life Map milestones, weekly schedule, Learning
@@ -105,7 +105,7 @@ export function ProgressTrackingPage({ onNavigate }: ProgressTrackingPageProps) 
 
       {/* Summary Bars */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-        <div className="surface-card rounded-xl p-6 space-y-3">
+        <div className="surface-card rounded-2xl p-6 space-y-3">
           <div className="flex items-center justify-between text-xs text-slate-400">
             <span>Life Map Milestones</span>
             <span className="font-mono text-white tabular-nums">
@@ -121,13 +121,13 @@ export function ProgressTrackingPage({ onNavigate }: ProgressTrackingPageProps) 
           <button
             type="button"
             onClick={() => onNavigate('life-map')}
-            className="inline-flex items-center gap-1 text-xs text-blue-400 hover:text-blue-300 pt-1"
+            className="inline-flex items-center gap-1 text-xs text-blue-400 hover:text-blue-300 pt-1 whitespace-nowrap"
           >
             Update Milestones <ArrowRight className="w-3.5 h-3.5" />
           </button>
         </div>
 
-        <div className="surface-card rounded-xl p-6 space-y-3">
+        <div className="surface-card rounded-2xl p-6 space-y-3">
           <div className="flex items-center justify-between text-xs text-slate-400">
             <span>Weekly Task Velocity</span>
             <span className="font-mono text-white tabular-nums">
@@ -143,7 +143,7 @@ export function ProgressTrackingPage({ onNavigate }: ProgressTrackingPageProps) 
           </div>
         </div>
 
-        <div className="surface-card rounded-xl p-6 space-y-3">
+        <div className="surface-card rounded-2xl p-6 space-y-3">
           <div className="flex items-center justify-between text-xs text-slate-400">
             <span>Workspace Activity</span>
             <Compass className="w-4 h-4 text-emerald-400" />
@@ -157,7 +157,7 @@ export function ProgressTrackingPage({ onNavigate }: ProgressTrackingPageProps) 
           <button
             type="button"
             onClick={() => onNavigate('learning-workspace')}
-            className="inline-flex items-center gap-1 text-xs text-blue-400 hover:text-blue-300 pt-1"
+            className="inline-flex items-center gap-1 text-xs text-blue-400 hover:text-blue-300 pt-1 whitespace-nowrap"
           >
             Open Learning Workspace <ArrowRight className="w-3.5 h-3.5" />
           </button>
@@ -165,7 +165,7 @@ export function ProgressTrackingPage({ onNavigate }: ProgressTrackingPageProps) 
       </div>
 
       {/* Course Progress Table */}
-      <div className="surface-card rounded-xl p-6 space-y-4">
+      <div className="surface-card rounded-2xl p-6 space-y-4">
         <div className="flex items-center justify-between">
           <h3 className="font-display text-base font-semibold text-white flex items-center gap-2">
             <BookOpen className="w-4 h-4 text-blue-400" /> Course & Lesson Progress
@@ -173,7 +173,7 @@ export function ProgressTrackingPage({ onNavigate }: ProgressTrackingPageProps) 
           <button
             type="button"
             onClick={() => onNavigate('courses')}
-            className="text-xs text-blue-400 hover:text-blue-300"
+            className="text-xs text-blue-400 hover:text-blue-300 whitespace-nowrap"
           >
             Browse Courses
           </button>
@@ -185,15 +185,12 @@ export function ProgressTrackingPage({ onNavigate }: ProgressTrackingPageProps) 
             lesson complete or take a quiz.
           </p>
         ) : (
-          <div className="space-y-3">
+          <div className="divide-y divide-slate-800/70">
             {courseProgress.map((lp) => {
               const matchedDemo = DEMO_COURSES.find((c) => c.id === lp.courseId);
               const title = matchedDemo?.title || lp.courseId;
               return (
-                <div
-                  key={lp.id}
-                  className="p-4 rounded-lg bg-[#080D1C] border border-slate-800 space-y-2"
-                >
+                <div key={lp.id} className="py-3.5 first:pt-0 last:pb-0 space-y-2">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div className="font-medium text-sm text-white">{title}</div>
                     <div className="font-mono text-xs text-blue-400 tabular-nums">
@@ -216,7 +213,7 @@ export function ProgressTrackingPage({ onNavigate }: ProgressTrackingPageProps) 
 
       {/* Organization Applications & Saved Research */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <div className="surface-card rounded-xl p-6 space-y-4">
+        <div className="surface-card rounded-2xl p-6 space-y-4">
           <h3 className="font-display text-base font-semibold text-white flex items-center gap-2">
             <CheckCircle2 className="w-4 h-4 text-emerald-400" /> Submitted Organization Inquiries
           </h3>
@@ -225,12 +222,9 @@ export function ProgressTrackingPage({ onNavigate }: ProgressTrackingPageProps) 
               You have not sent any organization inquiries yet.
             </p>
           ) : (
-            <div className="space-y-3">
+            <div className="divide-y divide-slate-800/70">
               {applications.map((app) => (
-                <div
-                  key={app.id}
-                  className="p-4 rounded-lg bg-[#080D1C] border border-slate-800 space-y-1.5"
-                >
+                <div key={app.id} className="py-3.5 first:pt-0 last:pb-0 space-y-1.5">
                   <div className="flex items-center justify-between text-xs">
                     <span className="font-mono text-slate-400">{app.orgId}</span>
                     <span className="capitalize text-blue-400 font-medium">{app.status}</span>
@@ -242,7 +236,7 @@ export function ProgressTrackingPage({ onNavigate }: ProgressTrackingPageProps) 
           )}
         </div>
 
-        <div className="surface-card rounded-xl p-6 space-y-4">
+        <div className="surface-card rounded-2xl p-6 space-y-4">
           <h3 className="font-display text-base font-semibold text-white flex items-center gap-2">
             <Search className="w-4 h-4 text-violet-400" /> Saved Research History
           </h3>
@@ -252,12 +246,9 @@ export function ProgressTrackingPage({ onNavigate }: ProgressTrackingPageProps) 
               revisit them here.
             </p>
           ) : (
-            <div className="space-y-3">
+            <div className="divide-y divide-slate-800/70">
               {savedResearch.map((sr) => (
-                <div
-                  key={sr.id}
-                  className="p-4 rounded-lg bg-[#080D1C] border border-slate-800 space-y-2"
-                >
+                <div key={sr.id} className="py-3.5 first:pt-0 last:pb-0 space-y-2">
                   <div className="flex items-center justify-between gap-2">
                     <span className="text-xs font-medium text-white">{sr.query}</span>
                     <span className="font-mono text-[11px] text-slate-500">{sr.researchDate}</span>

@@ -60,6 +60,26 @@ export const DEMO_ORGANIZATIONS: Organization[] = [
   },
 ];
 
+export const FEATURED_PARTNER_COURSES: Course[] = [
+  {
+    id: 'featured_banoqabil_pakistan',
+    ownerId: 'featured_partner',
+    orgId: 'banoqabil_pakistan',
+    title: 'Bano Qabil Pakistan — 100% Free IT & Tech Skills Program',
+    provider: 'Alkhidmat Foundation Pakistan · Free Youth Initiative',
+    category: 'Web, App, Freelancing & Digital Skills',
+    level: 'Beginner',
+    durationHours: 120,
+    description:
+      'Flagship 100% free technical education program across Pakistan (Karachi, Lahore, Islamabad/Rawalpindi, Peshawar, and nationwide chapters) offering Web Development, Mobile App Development, Graphic Designing, Digital Marketing, E-Commerce, Python, and Cybersecurity.',
+    externalUrl: 'https://banoqabil.pk',
+    isInternal: false,
+    isDemo: false,
+    status: 'published',
+    modules: [],
+  },
+];
+
 export const DEMO_COURSES: Course[] = [
   {
     id: 'demo_course_systems_foundations',

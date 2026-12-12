@@ -76,7 +76,7 @@ export function StudentProfilePage({ onNavigate }: StudentProfilePageProps) {
 
   if (!studentProfile) {
     return (
-      <div className="surface-card rounded-xl p-8 max-w-xl mx-auto text-center space-y-4">
+      <div className="stitch-panel rounded-2xl p-8 max-w-xl mx-auto text-center space-y-4">
         <h2 className="font-display text-xl font-bold text-white">Student Profile Incomplete</h2>
         <p className="text-sm text-slate-300">
           Complete the multi-step onboarding form to save your background, interests, skills, and
@@ -85,7 +85,7 @@ export function StudentProfilePage({ onNavigate }: StudentProfilePageProps) {
         <button
           type="button"
           onClick={() => onNavigate('onboarding')}
-          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-sm font-semibold text-white"
+          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-sm font-semibold text-white whitespace-nowrap"
         >
           Complete Onboarding <ArrowRight className="w-4 h-4" />
         </button>
@@ -95,7 +95,7 @@ export function StudentProfilePage({ onNavigate }: StudentProfilePageProps) {
 
   return (
     <div className="space-y-6 max-w-4xl">
-      <div className="surface-card rounded-xl p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="stitch-panel rounded-2xl p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="space-y-1">
           <div className="text-xs text-slate-400">
             {userAccount?.accountType === 'organization' ? 'Organization Account' : 'Student Profile'} ·{' '}
@@ -111,14 +111,14 @@ export function StudentProfilePage({ onNavigate }: StudentProfilePageProps) {
         <button
           type="button"
           onClick={() => onNavigate('onboarding')}
-          className="px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-500 text-xs font-semibold text-white whitespace-nowrap shrink-0"
+          className="px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-500 text-xs font-semibold text-white transition-smooth whitespace-nowrap shrink-0"
         >
           Edit Profile Answers
         </button>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <div className="surface-card rounded-xl p-6 space-y-3">
+        <div className="surface-card rounded-2xl p-6 space-y-3">
           <h3 className="font-display text-base font-semibold text-white">Interests & Skills</h3>
           <div>
             <div className="text-xs text-slate-400 mb-1">Areas of Interest</div>
@@ -140,7 +140,7 @@ export function StudentProfilePage({ onNavigate }: StudentProfilePageProps) {
           </div>
         </div>
 
-        <div className="surface-card rounded-xl p-6 space-y-3">
+        <div className="surface-card rounded-2xl p-6 space-y-3">
           <h3 className="font-display text-base font-semibold text-white">
             Ambitions & Capacity
           </h3>
@@ -174,7 +174,7 @@ export function StudentProfilePage({ onNavigate }: StudentProfilePageProps) {
       </div>
 
       {/* Firebase Storage Documents */}
-      <div className="surface-card rounded-xl p-6 space-y-4">
+      <div className="surface-card rounded-2xl p-6 space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
             <h3 className="font-display text-base font-semibold text-white">

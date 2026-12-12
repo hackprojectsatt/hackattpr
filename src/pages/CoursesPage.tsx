@@ -1,8 +1,8 @@
 import { useEffect, useMemo, useState } from 'react';
-import { ArrowRight, BookOpen, ExternalLink, Loader2, Search } from 'lucide-react';
+import { ArrowRight, BookOpen, ExternalLink, Loader2, Search, Sparkles } from 'lucide-react';
 import { collection, getDocs } from 'firebase/firestore';
 import { useAuth } from '../context/AuthContext.tsx';
-import { DEMO_COURSES } from '../data/demoCatalog.ts';
+import { DEMO_COURSES, FEATURED_PARTNER_COURSES } from '../data/demoCatalog.ts';
 import { runGroundedResearchApi } from '../lib/api.ts';
 import { OperationType, db, handleFirestoreError, safeExternalHref } from '../lib/firebase.ts';
 import type { Course, GroundedResearchResponse, PageRoute } from '../types/index.ts';
@@ -20,8 +20,8 @@ export function CoursesPage({ onNavigate, onOpenCourse }: CoursesPageProps) {
 
   const [liveQuery, setLiveQuery] = useState(
     studentProfile?.interests?.[0]
-      ? `free or affordable ${studentProfile.interests[0]} online courses`
-      : 'computer science and entrepreneurship online courses'
+      ? `Bano Qabil Pakistan free ${studentProfile.interests[0]} courses and online learning`
+      : 'Bano Qabil Pakistan free IT courses and campuses'
   );
   const [liveResults, setLiveResults] = useState<GroundedResearchResponse | null>(null);
   const [liveLoading, setLiveLoading] = useState(false);
@@ -47,7 +47,7 @@ export function CoursesPage({ onNavigate, onOpenCourse }: CoursesPageProps) {
   }, []);
 
   const combinedCourses = useMemo(() => {
-    const all = [...firestoreCourses, ...DEMO_COURSES];
+    const all = [...FEATURED_PARTNER_COURSES, ...firestoreCourses, ...DEMO_COURSES];
     return all.filter((c) => {
       if (filterMode === 'internal' && !c.isInternal) return false;
       if (filterMode === 'external' && c.isInternal) return false;
@@ -63,15 +63,15 @@ export function CoursesPage({ onNavigate, onOpenCourse }: CoursesPageProps) {
     });
   }, [firestoreCourses, filterMode, searchTerm]);
 
-  const handleSearchRealCourses = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (liveQuery.trim().length < 3) return;
+  const executeCourseSearch = async (queryText: string) => {
+    if (queryText.trim().length < 3) return;
     setLiveLoading(true);
     setLiveError(null);
     try {
       const res = await runGroundedResearchApi({
-        query: liveQuery.trim(),
+        query: queryText.trim(),
         category: 'courses',
+        location: studentProfile?.country || 'Pakistan',
       });
       setLiveResults(res);
     } catch (err) {
@@ -81,15 +81,28 @@ export function CoursesPage({ onNavigate, onOpenCourse }: CoursesPageProps) {
     }
   };
 
+  const handleSearchRealCourses = async (e: React.FormEvent) => {
+    e.preventDefault();
+    await executeCourseSearch(liveQuery);
+  };
+
+  const handleBanoQabilLiveSearch = () => {
+    const citySuffix = studentProfile?.city ? ` in ${studentProfile.city}` : '';
+    const q = `Bano Qabil Pakistan free IT courses registration campuses${citySuffix}`;
+    setLiveQuery(q);
+    void executeCourseSearch(q);
+  };
+
   return (
     <div className="space-y-8">
       {/* Banner */}
-      <div className="surface-card rounded-xl overflow-hidden grid grid-cols-1 lg:grid-cols-12 items-stretch">
+      <div className="surface-card rounded-2xl overflow-hidden grid grid-cols-1 lg:grid-cols-12 items-stretch">
         <div className="lg:col-span-8 p-6 sm:p-8 space-y-3 flex flex-col justify-center">
           <h2 className="font-display text-2xl font-bold text-white">Course Discovery</h2>
           <p className="text-sm text-slate-300 max-w-2xl leading-relaxed">
-            Follow SCALE MAP internal demo modules inside the Learning Workspace, or search Google
-            for verified external university and industry courses aligned with your budget.
+            Follow SCALE MAP internal demo modules inside the Learning Workspace, apply to top free
+            programs like Bano Qabil Pakistan, or search Google for verified university and
+            industry courses.
           </p>
           <div className="flex flex-wrap items-center gap-3 pt-2">
             <div className="flex items-center gap-1 p-1 rounded-lg bg-[#080D1C] border border-slate-800">
@@ -98,7 +111,7 @@ export function CoursesPage({ onNavigate, onOpenCourse }: CoursesPageProps) {
                   key={m}
                   type="button"
                   onClick={() => setFilterMode(m)}
-                  className={`px-3 py-1.5 rounded-md text-xs font-medium transition-smooth capitalize ${
+                  className={`px-3 py-1.5 rounded-md text-xs font-medium transition-smooth capitalize whitespace-nowrap ${
                     filterMode === m ? 'bg-blue-600 text-white' : 'text-slate-300 hover:text-white'
                   }`}
                 >
@@ -125,14 +138,70 @@ export function CoursesPage({ onNavigate, onOpenCourse }: CoursesPageProps) {
         </div>
       </div>
 
+      {/* Prominent Bano Qabil Pakistan Free Courses Highlight */}
+      <div className="stitch-panel rounded-2xl p-6 sm:p-8 border-emerald-500/35 space-y-5">
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div className="space-y-2.5 max-w-3xl">
+            <div className="flex flex-wrap items-center gap-2 text-xs text-emerald-300 font-medium">
+              <Sparkles className="w-4 h-4 shrink-0" />
+              <span>Featured Free Tech Education Spotlight</span>
+              <span aria-hidden="true">·</span>
+              <span>100% Free Courses Across Pakistan</span>
+            </div>
+            <h3 className="font-display text-2xl sm:text-3xl font-bold text-white">
+              Bano Qabil Pakistan — Free IT & Digital Skills Program
+            </h3>
+            <p className="text-sm text-slate-200 leading-relaxed">
+              An initiative by Alkhidmat Foundation Pakistan empowering students across Karachi,
+              Lahore, Islamabad/Rawalpindi, Peshawar, and chapters nationwide with completely free
+              hands-on training in Web & App Development, Graphic Design, Digital Marketing,
+              E-Commerce, Freelancing, Python, and Cybersecurity.
+            </p>
+            <div className="text-xs text-slate-300 pt-1">
+              Cost: <span className="text-emerald-300 font-semibold">100% Free</span> · Formats:{' '}
+              <span className="text-white">In-Person Campuses & Online Tracks</span> · Portal:{' '}
+              <span className="font-mono text-blue-300">banoqabil.pk</span>
+            </div>
+          </div>
+
+          <div className="flex flex-col sm:flex-row lg:flex-col gap-3 shrink-0">
+            <a
+              href="https://banoqabil.pk"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-sm font-semibold text-white transition-smooth whitespace-nowrap"
+            >
+              Visit Bano Qabil Official Site
+              <ExternalLink className="w-4 h-4" />
+            </a>
+            <button
+              type="button"
+              disabled={liveLoading}
+              onClick={handleBanoQabilLiveSearch}
+              className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl border border-slate-700 hover:border-slate-500 bg-[#080D1C] text-xs font-medium text-white transition-smooth whitespace-nowrap"
+            >
+              {liveLoading ? (
+                <Loader2 className="w-3.5 h-3.5 animate-spin" />
+              ) : (
+                <Search className="w-3.5 h-3.5 text-blue-400" />
+              )}
+              Research Live Batches & Campuses
+            </button>
+          </div>
+        </div>
+      </div>
+
       {/* Catalog Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
         {combinedCourses.map((course) => {
           const safeExt = safeExternalHref(course.externalUrl);
+          const isBanoQabil = course.id === 'featured_banoqabil_pakistan';
           return (
             <div
               key={course.id}
-              className="surface-card rounded-xl p-6 flex flex-col justify-between space-y-4"
+              className={`surface-card rounded-2xl p-6 flex flex-col justify-between space-y-4 ${
+                isBanoQabil ? 'border-emerald-500/40 bg-[#0B1826]' : ''
+              }`}
             >
               <div className="space-y-2">
                 <div className="text-xs text-slate-400 flex flex-wrap items-center gap-1.5">
@@ -141,6 +210,12 @@ export function CoursesPage({ onNavigate, onOpenCourse }: CoursesPageProps) {
                   <span>{course.level}</span>
                   <span aria-hidden="true">·</span>
                   <span className="font-mono tabular-nums">{course.durationHours}h</span>
+                  {isBanoQabil && (
+                    <>
+                      <span aria-hidden="true">·</span>
+                      <span className="text-emerald-300 font-medium">FREE PROGRAM</span>
+                    </>
+                  )}
                   {course.isDemo && (
                     <>
                       <span aria-hidden="true">·</span>
@@ -153,7 +228,7 @@ export function CoursesPage({ onNavigate, onOpenCourse }: CoursesPageProps) {
                 <p className="text-xs text-slate-300 leading-relaxed">{course.description}</p>
               </div>
 
-              <div className="pt-3 border-t border-slate-800/80 flex items-center justify-between gap-2">
+              <div className="pt-3 border-t stitch-divider flex items-center justify-between gap-2">
                 {course.isInternal ? (
                   <button
                     type="button"
@@ -161,7 +236,7 @@ export function CoursesPage({ onNavigate, onOpenCourse }: CoursesPageProps) {
                       onOpenCourse(course);
                       onNavigate('learning-workspace');
                     }}
-                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-blue-400 hover:text-blue-300"
+                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-blue-400 hover:text-blue-300 whitespace-nowrap"
                   >
                     <BookOpen className="w-3.5 h-3.5" /> Open in Workspace
                     <ArrowRight className="w-3.5 h-3.5" />
@@ -171,7 +246,11 @@ export function CoursesPage({ onNavigate, onOpenCourse }: CoursesPageProps) {
                     href={safeExt}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-blue-400 hover:text-blue-300"
+                    className={`inline-flex items-center gap-1.5 text-xs font-semibold whitespace-nowrap ${
+                      isBanoQabil
+                        ? 'text-emerald-300 hover:text-emerald-200'
+                        : 'text-blue-400 hover:text-blue-300'
+                    }`}
                   >
                     Open External Course <ExternalLink className="w-3.5 h-3.5" />
                   </a>
@@ -185,13 +264,14 @@ export function CoursesPage({ onNavigate, onOpenCourse }: CoursesPageProps) {
       </div>
 
       {/* Live Google Search Course Discovery */}
-      <div className="surface-card rounded-xl p-6 space-y-5">
+      <div className="surface-card rounded-2xl p-6 space-y-5">
         <div className="space-y-1">
           <h3 className="font-display text-lg font-semibold text-white">
             Discover Real External Courses (Google Search Grounded)
           </h3>
           <p className="text-xs text-slate-400">
-            Find real current university MOOCs, certifications, and workshops with verified links.
+            Find real current free initiatives (like Bano Qabil Pakistan), university MOOCs,
+            certifications, and workshops with verified links.
           </p>
         </div>
 
@@ -200,7 +280,7 @@ export function CoursesPage({ onNavigate, onOpenCourse }: CoursesPageProps) {
             type="text"
             value={liveQuery}
             onChange={(e) => setLiveQuery(e.target.value)}
-            placeholder="e.g., Stanford CS229 machine learning course or Google Cloud Skills Boost"
+            placeholder="e.g., Bano Qabil Pakistan courses or Google Cloud Skills Boost"
             className="flex-1 px-3.5 py-2.5 rounded-lg bg-[#080D1C] border border-slate-800 focus:border-blue-500 focus:outline-none text-sm text-white"
           />
           <button
@@ -226,7 +306,7 @@ export function CoursesPage({ onNavigate, onOpenCourse }: CoursesPageProps) {
               {liveResults.items.map((item, idx) => {
                 const href = safeExternalHref(item.officialWebsite);
                 return (
-                  <div key={idx} className="p-4 rounded-lg bg-[#080D1C] border border-slate-800 space-y-2">
+                  <div key={idx} className="p-4 rounded-xl bg-[#080D1C] border border-slate-800 space-y-2">
                     <div className="text-xs text-blue-400 font-mono">
                       Researched {item.researchDate}
                     </div>

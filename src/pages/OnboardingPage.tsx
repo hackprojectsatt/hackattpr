@@ -215,16 +215,16 @@ export function OnboardingPage({ onNavigate }: OnboardingPageProps) {
 
   return (
     <div className="max-w-3xl mx-auto space-y-6">
-      <div className="space-y-2">
-        <h2 className="font-display text-2xl font-bold text-white">Student Onboarding</h2>
-        <p className="text-sm text-slate-400">
-          Your answers shape every skill recommendation, project scope, and local organization match.
-        </p>
-      </div>
+      <div className="stitch-panel rounded-2xl p-6 space-y-4">
+        <div className="space-y-1">
+          <h2 className="font-display text-2xl font-bold text-white">Student Onboarding</h2>
+          <p className="text-sm text-slate-400">
+            Your answers shape every skill recommendation, project scope, and local organization match.
+          </p>
+        </div>
 
-      {/* Progress Stepper */}
-      <div className="surface-card rounded-xl p-4">
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+        {/* Progress Stepper */}
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
           {STEPS.map((label, idx) => {
             const active = idx === step;
             const done = idx < step;
@@ -235,7 +235,7 @@ export function OnboardingPage({ onNavigate }: OnboardingPageProps) {
                 onClick={() => {
                   if (idx <= step) setStep(idx);
                 }}
-                className={`p-3 rounded-lg border text-left transition-smooth ${
+                className={`p-3 rounded-xl border text-left transition-smooth ${
                   active
                     ? 'border-blue-500 bg-blue-600/15'
                     : done
@@ -257,7 +257,7 @@ export function OnboardingPage({ onNavigate }: OnboardingPageProps) {
       </div>
 
       {/* Form Card */}
-      <div className="surface-card rounded-xl p-6 sm:p-8 space-y-6">
+      <div className="surface-card rounded-2xl p-6 sm:p-8 space-y-6">
         {step === 0 && (
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
             <div className="sm:col-span-2">

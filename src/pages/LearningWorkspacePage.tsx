@@ -166,16 +166,16 @@ export function LearningWorkspacePage({
           All Courses
         </button>
 
-        <div className="flex items-center gap-2">
+        <div className="inline-flex flex-wrap items-center gap-1 p-1 rounded-xl bg-[#070B17] border border-slate-800/90">
           {DEMO_COURSES.map((dc) => (
             <button
               key={dc.id}
               type="button"
               onClick={() => onSelectCourse(dc)}
-              className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-smooth ${
+              className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-smooth whitespace-nowrap ${
                 course.id === dc.id
                   ? 'bg-blue-600 text-white'
-                  : 'bg-[#0D1426] border border-slate-800 text-slate-300'
+                  : 'text-slate-300 hover:text-white'
               }`}
             >
               {dc.title.replace(' (DEMO DATA)', '')}
@@ -185,7 +185,7 @@ export function LearningWorkspacePage({
       </div>
 
       {/* Course Progress Header */}
-      <div className="surface-card rounded-xl p-6 space-y-3">
+      <div className="stitch-panel rounded-2xl p-6 space-y-3">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
             <div className="text-xs text-slate-400">
@@ -199,14 +199,14 @@ export function LearningWorkspacePage({
         </div>
         <div className="w-full h-2 rounded-full bg-slate-800 overflow-hidden">
           <div
-            className="h-full bg-blue-600 transition-all duration-300"
+            className="h-full bg-gradient-to-r from-blue-600 to-violet-500 transition-all duration-300"
             style={{ width: `${progress?.progressPercent ?? 0}%` }}
           />
         </div>
       </div>
 
       {!course.isInternal && safeExternalUrl ? (
-        <div className="surface-card rounded-xl p-8 space-y-4">
+        <div className="surface-card rounded-2xl p-8 space-y-4">
           <h3 className="font-display text-lg font-semibold text-white">External Course</h3>
           <p className="text-sm text-slate-300">{course.description}</p>
           <a
@@ -221,7 +221,7 @@ export function LearningWorkspacePage({
       ) : (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
           {/* Curriculum Sidebar */}
-          <div className="lg:col-span-4 surface-card rounded-xl p-4 space-y-4">
+          <div className="lg:col-span-4 surface-card rounded-2xl p-4 space-y-4">
             {course.modules.map((mod) => (
               <div key={mod.id} className="space-y-2">
                 <div className="text-xs font-semibold text-slate-300 px-2">{mod.title}</div>
@@ -265,7 +265,7 @@ export function LearningWorkspacePage({
           {/* Active Lesson Viewer */}
           {activeLesson && (
             <div className="lg:col-span-8 space-y-6">
-              <div className="surface-card rounded-xl p-6 sm:p-8 space-y-5">
+              <div className="surface-card rounded-2xl p-6 sm:p-8 space-y-5">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                   <div>
                     <div className="text-xs text-blue-400">{activeLesson.moduleTitle}</div>
@@ -297,7 +297,7 @@ export function LearningWorkspacePage({
 
               {/* Interactive Quiz */}
               {activeLesson.quiz && activeLesson.quiz.length > 0 && (
-                <div className="surface-card rounded-xl p-6 space-y-4">
+                <div className="surface-card rounded-2xl p-6 space-y-4">
                   <div className="flex items-center justify-between">
                     <h4 className="font-display text-base font-semibold text-white">
                       Knowledge Check Quiz
@@ -353,7 +353,7 @@ export function LearningWorkspacePage({
 
               {/* Assignment Submission */}
               {activeLesson.assignmentPrompt && (
-                <div className="surface-card rounded-xl p-6 space-y-4">
+                <div className="surface-card rounded-2xl p-6 space-y-4">
                   <h4 className="font-display text-base font-semibold text-white">
                     Applied Assignment
                   </h4>

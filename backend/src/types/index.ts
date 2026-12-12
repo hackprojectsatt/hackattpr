@@ -47,6 +47,29 @@ export interface ProfileAnalysisResult {
   }>;
   resourceAssessment: string;
   immediateNextSteps: string[];
+  recommendedActionPlan?: {
+    placesToGo: Array<{
+      placeName: string;
+      placeType: string;
+      cityOrArea: string;
+      whyGoHere: string;
+      howToEngage: string;
+    }>;
+    coursesToTake: Array<{
+      courseTitle: string;
+      provider: string;
+      costType: string;
+      whyTakeThis: string;
+      gettingStarted: string;
+    }>;
+    eventsToAttend: Array<{
+      eventName: string;
+      eventType: string;
+      cadenceOrTiming: string;
+      whyAttend: string;
+      howToJoin: string;
+    }>;
+  };
   generatedAt: string;
 }
 

@@ -262,7 +262,7 @@ export function OrgPortalPage() {
 
   return (
     <div className="space-y-6">
-      <div className="surface-card rounded-xl p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+      <div className="stitch-panel rounded-2xl p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <div className="space-y-1">
           <h2 className="font-display text-xl font-bold text-white">Organization Portal</h2>
           <p className="text-sm text-slate-400">
@@ -272,7 +272,7 @@ export function OrgPortalPage() {
           </p>
         </div>
 
-        <div className="flex flex-wrap gap-2">
+        <div className="inline-flex flex-wrap gap-1 p-1 rounded-xl bg-[#070B17] border border-slate-800/90">
           {[
             { id: 'orgs', label: `Organizations (${myOrgs.length})`, icon: Building2 },
             { id: 'opps', label: `Opportunities (${myOpps.length})`, icon: Target },
@@ -288,7 +288,7 @@ export function OrgPortalPage() {
                 className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-medium transition-smooth whitespace-nowrap ${
                   activeTab === tab.id
                     ? 'bg-blue-600 text-white'
-                    : 'bg-[#080D1C] border border-slate-800 text-slate-300'
+                    : 'text-slate-300 hover:text-white'
                 }`}
               >
                 <Icon className="w-3.5 h-3.5" />
@@ -314,7 +314,7 @@ export function OrgPortalPage() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
           <form
             onSubmit={(e) => void handleRegisterOrg(e)}
-            className="lg:col-span-6 surface-card rounded-xl p-6 space-y-4"
+            className="lg:col-span-6 surface-card rounded-2xl p-6 space-y-4"
           >
             <h3 className="font-display text-lg font-semibold text-white">
               Register New Organization
@@ -423,12 +423,12 @@ export function OrgPortalPage() {
           <div className="lg:col-span-6 space-y-3">
             <h3 className="font-display text-base font-semibold text-white">Your Organizations</h3>
             {myOrgs.length === 0 ? (
-              <div className="surface-card rounded-xl p-6 text-sm text-slate-400">
+              <div className="surface-card rounded-2xl p-6 text-sm text-slate-400">
                 No organizations registered under your account yet.
               </div>
             ) : (
               myOrgs.map((org) => (
-                <div key={org.id} className="surface-card rounded-xl p-5 space-y-2">
+                <div key={org.id} className="surface-card rounded-2xl p-5 space-y-2">
                   <div className="flex items-center justify-between text-xs">
                     <span className="capitalize text-slate-400">
                       {org.category.replace('_', ' ')} · {org.city}, {org.country}
@@ -462,7 +462,7 @@ export function OrgPortalPage() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
           <form
             onSubmit={(e) => void handlePublishOpportunity(e)}
-            className="lg:col-span-6 surface-card rounded-xl p-6 space-y-4"
+            className="lg:col-span-6 surface-card rounded-2xl p-6 space-y-4"
           >
             <h3 className="font-display text-lg font-semibold text-white">Publish Opportunity</h3>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -573,7 +573,7 @@ export function OrgPortalPage() {
           <div className="lg:col-span-6 space-y-3">
             <h3 className="font-display text-base font-semibold text-white">Your Opportunities</h3>
             {myOpps.map((o) => (
-              <div key={o.id} className="surface-card rounded-xl p-5 space-y-2">
+              <div key={o.id} className="surface-card rounded-2xl p-5 space-y-2">
                 <div className="flex items-center justify-between text-xs">
                   <span className="capitalize text-blue-400">{o.type}</span>
                   <span className="text-amber-300 capitalize">{o.verificationStatus}</span>
@@ -590,7 +590,7 @@ export function OrgPortalPage() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
           <form
             onSubmit={(e) => void handlePublishCourse(e)}
-            className="lg:col-span-6 surface-card rounded-xl p-6 space-y-4"
+            className="lg:col-span-6 surface-card rounded-2xl p-6 space-y-4"
           >
             <h3 className="font-display text-lg font-semibold text-white">Add Course or Program</h3>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -678,7 +678,7 @@ export function OrgPortalPage() {
           <div className="lg:col-span-6 space-y-3">
             <h3 className="font-display text-base font-semibold text-white">Submitted Courses</h3>
             {myCourses.map((c) => (
-              <div key={c.id} className="surface-card rounded-xl p-5 space-y-2">
+              <div key={c.id} className="surface-card rounded-2xl p-5 space-y-2">
                 <div className="flex items-center justify-between text-xs">
                   <span className="text-slate-400">
                     {c.category} · {c.level}
@@ -699,13 +699,13 @@ export function OrgPortalPage() {
             Incoming Student Applications & Inquiries
           </h3>
           {applications.length === 0 ? (
-            <div className="surface-card rounded-xl p-6 text-sm text-slate-400">
+            <div className="surface-card rounded-2xl p-6 text-sm text-slate-400">
               No student inquiries received yet.
             </div>
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {applications.map((app) => (
-                <div key={app.id} className="surface-card rounded-xl p-5 space-y-3">
+                <div key={app.id} className="surface-card rounded-2xl p-5 space-y-3">
                   <div className="flex items-center justify-between">
                     <div className="font-semibold text-sm text-white">{app.applicantName}</div>
                     <span className="text-xs capitalize text-blue-400">{app.status}</span>

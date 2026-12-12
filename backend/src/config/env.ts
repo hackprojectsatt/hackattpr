@@ -66,6 +66,7 @@ export const env = {
   adminEmails: Array.from(
     new Set([
       'hack.projects.att@gmail.com',
+      'ceo@sfaimarketing.site',
       ...(process.env.ADMIN_EMAILS || '')
         .split(',')
         .map((s) => s.trim().toLowerCase())

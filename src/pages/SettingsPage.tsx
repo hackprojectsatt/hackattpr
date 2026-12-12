@@ -83,14 +83,14 @@ export function SettingsPage() {
 
   return (
     <div className="max-w-2xl space-y-6">
-      <div className="space-y-1">
+      <div className="stitch-panel rounded-2xl p-6 space-y-1">
         <h2 className="font-display text-2xl font-bold text-white">Workspace Settings</h2>
         <p className="text-sm text-slate-400">
           Manage your account role mode, notification preferences, and platform integration status.
         </p>
       </div>
 
-      <form onSubmit={(e) => void handleSave(e)} className="surface-card rounded-xl p-6 space-y-5">
+      <form onSubmit={(e) => void handleSave(e)} className="surface-card rounded-2xl p-6 space-y-5">
         <div>
           <label className="block text-xs font-medium text-slate-300 mb-1.5">Display Name</label>
           <input
@@ -179,7 +179,7 @@ export function SettingsPage() {
         </div>
       </form>
 
-      <div className="surface-card rounded-xl p-6 space-y-3">
+      <div className="surface-card rounded-2xl p-6 space-y-3">
         <h3 className="font-display text-base font-semibold text-white">Account & Services</h3>
         <div className="text-xs text-slate-400 space-y-1.5">
           <div>

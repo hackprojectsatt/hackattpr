@@ -248,7 +248,7 @@ export function OrganizationsPage({
   return (
     <div className="space-y-6">
       {/* Header & Mode Switch */}
-      <div className="surface-card rounded-xl p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+      <div className="stitch-panel rounded-2xl p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <div className="space-y-1">
           <h2 className="font-display text-xl font-bold text-white">
             Explore Organizations & Local Hubs
@@ -259,14 +259,14 @@ export function OrganizationsPage({
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2 shrink-0">
+        <div className="inline-flex flex-wrap items-center gap-1 p-1 rounded-xl bg-[#070B17] border border-slate-800/90 shrink-0">
           <button
             type="button"
             onClick={() => setActiveTab('places')}
             className={`px-3.5 py-2 rounded-lg text-xs font-medium transition-smooth whitespace-nowrap ${
               activeTab === 'places'
                 ? 'bg-blue-600 text-white'
-                : 'bg-[#080D1C] border border-slate-800 text-slate-300'
+                : 'text-slate-300 hover:text-white'
             }`}
           >
             Google Maps & Places
@@ -277,7 +277,7 @@ export function OrganizationsPage({
             className={`px-3.5 py-2 rounded-lg text-xs font-medium transition-smooth whitespace-nowrap ${
               activeTab === 'research'
                 ? 'bg-blue-600 text-white'
-                : 'bg-[#080D1C] border border-slate-800 text-slate-300'
+                : 'text-slate-300 hover:text-white'
             }`}
           >
             Live Search Research
@@ -288,7 +288,7 @@ export function OrganizationsPage({
             className={`px-3.5 py-2 rounded-lg text-xs font-medium transition-smooth whitespace-nowrap ${
               activeTab === 'directory'
                 ? 'bg-blue-600 text-white'
-                : 'bg-[#080D1C] border border-slate-800 text-slate-300'
+                : 'text-slate-300 hover:text-white'
             }`}
           >
             Organization Directory
@@ -299,7 +299,7 @@ export function OrganizationsPage({
       {/* Interactive Google Map + Places Search */}
       {activeTab === 'places' && (
         <div className="space-y-6">
-          <div className="surface-card rounded-xl p-5">
+          <div className="surface-card rounded-2xl p-5">
             <form
               onSubmit={(e) => {
                 e.preventDefault();
@@ -354,7 +354,7 @@ export function OrganizationsPage({
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
             {/* Map Viewport */}
-            <div className="lg:col-span-7 surface-card rounded-xl overflow-hidden">
+            <div className="lg:col-span-7 surface-card rounded-2xl overflow-hidden">
               {MAPS_API_KEY ? (
                 <APIProvider apiKey={MAPS_API_KEY} language="en" region="US">
                   <div className="w-full h-[460px]">
@@ -438,7 +438,7 @@ export function OrganizationsPage({
             {/* Results List */}
             <div className="lg:col-span-5 space-y-3 max-h-[520px] overflow-y-auto pr-1">
               {places.length === 0 ? (
-                <div className="surface-card rounded-xl p-6 text-sm text-slate-400 space-y-2">
+                <div className="surface-card rounded-2xl p-6 text-sm text-slate-400 space-y-2">
                   <div className="font-medium text-white">Search Real Places in Your City</div>
                   <p className="text-xs leading-relaxed">
                     Enter a keyword (like &ldquo;startup incubator&rdquo; or &ldquo;university innovation
@@ -453,7 +453,7 @@ export function OrganizationsPage({
                   return (
                     <div
                       key={p.placeId}
-                      className="surface-card rounded-xl p-4 space-y-2 hover:border-blue-500/40 transition-smooth"
+                      className="surface-card rounded-2xl p-4 space-y-2 hover:border-blue-500/40 transition-smooth"
                     >
                       <div className="flex items-start justify-between gap-2">
                         <div>
@@ -501,7 +501,7 @@ export function OrganizationsPage({
       {/* Google Search Grounded Research */}
       {activeTab === 'research' && (
         <div className="space-y-6">
-          <div className="surface-card rounded-xl p-6 space-y-4">
+          <div className="surface-card rounded-2xl p-6 space-y-4">
             <form
               onSubmit={(e) => {
                 e.preventDefault();
@@ -561,7 +561,7 @@ export function OrganizationsPage({
 
           {researchResult && (
             <div className="space-y-4">
-              <div className="surface-card rounded-xl p-6 space-y-3">
+              <div className="surface-card rounded-2xl p-6 space-y-3">
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <div className="text-xs text-slate-400 font-mono">
                     Google Search Grounded · Researched {researchResult.researchDate}
@@ -581,7 +581,7 @@ export function OrganizationsPage({
                 {researchResult.items.map((item, idx) => {
                   const safeUrl = safeExternalHref(item.officialWebsite);
                   return (
-                    <div key={idx} className="surface-card rounded-xl p-5 space-y-3">
+                    <div key={idx} className="surface-card rounded-2xl p-5 space-y-3">
                       <div className="space-y-1">
                         <div className="text-xs text-blue-400">
                           {item.location} · Researched {item.researchDate}
@@ -618,7 +618,7 @@ export function OrganizationsPage({
               </div>
 
               {researchResult.groundingChunks.length > 0 && (
-                <div className="surface-card rounded-xl p-5 space-y-2">
+                <div className="surface-card rounded-2xl p-5 space-y-2">
                   <div className="text-xs font-medium text-slate-400">
                     Verified Google Search Sources
                   </div>
@@ -687,7 +687,7 @@ export function OrganizationsPage({
             {allDirectoryOrgs.map((org) => (
               <div
                 key={org.id}
-                className="surface-card rounded-xl p-6 flex flex-col justify-between space-y-4"
+                className="surface-card rounded-2xl p-6 flex flex-col justify-between space-y-4"
               >
                 <div className="space-y-2">
                   <div className="text-xs text-slate-400 flex flex-wrap items-center gap-1.5">

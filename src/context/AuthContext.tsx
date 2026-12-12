@@ -7,9 +7,14 @@ import {
   type ReactNode,
 } from 'react';
 import {
+  createUserWithEmailAndPassword,
   onAuthStateChanged,
+  sendEmailVerification,
+  sendPasswordResetEmail,
+  signInWithEmailAndPassword,
   signInWithPopup,
   signOut,
+  updateProfile,
   type User,
 } from 'firebase/auth';
 import {
@@ -54,6 +59,11 @@ interface AuthContextValue {
   latestAnalysis: ProfileAnalysis | null;
   authError: string | null;
   signInWithGoogle: () => Promise<void>;
+  signInWithEmail: (email: string, password: string) => Promise<void>;
+  signUpWithEmail: (email: string, password: string, displayName: string) => Promise<void>;
+  sendPasswordReset: (email: string) => Promise<void>;
+  resendVerificationEmail: () => Promise<void>;
+  reloadVerificationStatus: () => Promise<boolean>;
   logout: () => Promise<void>;
   refreshUserData: () => Promise<void>;
   setLatestAnalysis: (analysis: ProfileAnalysis | null) => void;
@@ -95,7 +105,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       if (!userSnap.exists()) {
         const newAccount: UserAccount = {
           uid,
-          displayName: user.displayName || 'SCALE MAP Learner',
+          displayName:
+            user.displayName || (user.email ? user.email.split('@')[0] : '') || 'SCALE MAP Learner',
           accountType: 'student',
           onboardingCompleted: false,
           preferredTheme: 'dark',
@@ -205,6 +216,57 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     }
   }, []);
 
+  const signInWithEmail = useCallback(async (email: string, password: string) => {
+    setAuthError(null);
+    try {
+      await signInWithEmailAndPassword(auth, email.trim(), password);
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : 'Email sign-in failed.';
+      setAuthError(msg);
+      throw err;
+    }
+  }, []);
+
+  const signUpWithEmail = useCallback(
+    async (email: string, password: string, displayName: string) => {
+      setAuthError(null);
+      try {
+        const cred = await createUserWithEmailAndPassword(auth, email.trim(), password);
+        if (displayName.trim()) {
+          await updateProfile(cred.user, { displayName: displayName.trim() });
+        }
+        await sendEmailVerification(cred.user).catch(() => {});
+        await loadUserRecords(cred.user);
+      } catch (err) {
+        const msg = err instanceof Error ? err.message : 'Email sign-up failed.';
+        setAuthError(msg);
+        throw err;
+      }
+    },
+    [loadUserRecords]
+  );
+
+  const sendPasswordReset = useCallback(async (email: string) => {
+    setAuthError(null);
+    await sendPasswordResetEmail(auth, email.trim());
+  }, []);
+
+  const resendVerificationEmail = useCallback(async () => {
+    if (!auth.currentUser) {
+      throw new Error('No signed-in user found.');
+    }
+    await sendEmailVerification(auth.currentUser);
+  }, []);
+
+  const reloadVerificationStatus = useCallback(async (): Promise<boolean> => {
+    if (!auth.currentUser) return false;
+    await auth.currentUser.reload();
+    await auth.currentUser.getIdToken(true);
+    setFirebaseUser(auth.currentUser);
+    await loadUserRecords(auth.currentUser);
+    return auth.currentUser.emailVerified;
+  }, [loadUserRecords]);
+
   const logout = useCallback(async () => {
     await signOut(auth);
   }, []);
@@ -237,6 +299,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         latestAnalysis,
         authError,
         signInWithGoogle,
+        signInWithEmail,
+        signUpWithEmail,
+        sendPasswordReset,
+        resendVerificationEmail,
+        reloadVerificationStatus,
         logout,
         refreshUserData,
         setLatestAnalysis,

@@ -32,7 +32,7 @@ export function LifeMapPage({ onNavigate }: LifeMapPageProps) {
 
   if (!activeRoadmap || milestones.length === 0) {
     return (
-      <div className="surface-card rounded-xl p-10 max-w-xl mx-auto text-center space-y-4">
+      <div className="stitch-panel rounded-2xl p-10 max-w-xl mx-auto text-center space-y-4">
         <Compass className="w-8 h-8 text-blue-400 mx-auto" />
         <h2 className="font-display text-xl font-bold text-white">
           Your Life Map Awaits Generation
@@ -44,7 +44,7 @@ export function LifeMapPage({ onNavigate }: LifeMapPageProps) {
         <button
           type="button"
           onClick={() => onNavigate('analysis')}
-          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-sm font-semibold text-white transition-smooth"
+          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-sm font-semibold text-white transition-smooth whitespace-nowrap"
         >
           Go to AI Profile Analysis <ArrowRight className="w-4 h-4" />
         </button>
@@ -113,7 +113,7 @@ export function LifeMapPage({ onNavigate }: LifeMapPageProps) {
   return (
     <div className="space-y-6">
       {/* Header & Progress Bar */}
-      <div className="surface-card rounded-xl p-6 space-y-4">
+      <div className="stitch-panel rounded-2xl p-6 space-y-4">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div className="space-y-1">
             <div className="text-xs text-blue-400 font-medium">Interactive Life Map</div>
@@ -141,7 +141,7 @@ export function LifeMapPage({ onNavigate }: LifeMapPageProps) {
           </div>
         </div>
 
-        <div className="w-full h-2 rounded-full bg-slate-800 overflow-hidden">
+        <div className="w-full h-2 rounded-full bg-slate-800/90 overflow-hidden">
           <div
             className="h-full bg-gradient-to-r from-blue-600 to-violet-500 transition-all duration-300"
             style={{ width: `${pct}%` }}
@@ -149,7 +149,7 @@ export function LifeMapPage({ onNavigate }: LifeMapPageProps) {
         </div>
 
         {/* Interactive Phase Filter Buttons */}
-        <div className="flex flex-wrap items-center gap-1.5 pt-1">
+        <div className="inline-flex flex-wrap items-center gap-1 p-1 rounded-xl bg-[#070B17] border border-slate-800/90">
           {[
             { id: 'all', label: 'All Phases' },
             { id: 'current', label: 'Current Position' },
@@ -164,7 +164,7 @@ export function LifeMapPage({ onNavigate }: LifeMapPageProps) {
               className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-smooth whitespace-nowrap ${
                 phaseFilter === tab.id
                   ? 'bg-blue-600 text-white'
-                  : 'bg-[#080D1C] text-slate-300 hover:text-white border border-slate-800'
+                  : 'text-slate-300 hover:text-white'
               }`}
             >
               {tab.label}
@@ -187,10 +187,10 @@ export function LifeMapPage({ onNavigate }: LifeMapPageProps) {
                 <button
                   type="button"
                   onClick={() => setSelectedId(ms.id)}
-                  className={`w-full text-left rounded-xl p-5 border transition-smooth ${
+                  className={`w-full text-left rounded-2xl p-5 border transition-smooth ${
                     isSelected
-                      ? 'bg-[#111A31] border-blue-500/70'
-                      : 'bg-[#0D1426] border-slate-800/80 hover:border-slate-700'
+                      ? 'surface-elevated border-blue-500/65'
+                      : 'surface-card hover:border-slate-700'
                   }`}
                 >
                   <div className="flex items-start justify-between gap-3">
@@ -242,7 +242,7 @@ export function LifeMapPage({ onNavigate }: LifeMapPageProps) {
                     </span>
                   </div>
 
-                  <div className="mt-3 pt-3 border-t border-slate-800/60 flex items-center justify-between text-xs text-slate-400 font-mono tabular-nums">
+                  <div className="mt-3 pt-3 border-t stitch-divider flex items-center justify-between text-xs text-slate-400 font-mono tabular-nums">
                     <span>Target: {ms.targetDate}</span>
                     <span>
                       Tasks: {tasksDone}/{ms.tasks.length}
@@ -261,7 +261,7 @@ export function LifeMapPage({ onNavigate }: LifeMapPageProps) {
         </div>
 
         {/* Selected Milestone Inspector */}
-        <div className="lg:col-span-6 surface-card rounded-xl p-6 space-y-5 lg:sticky lg:top-20">
+        <div className="lg:col-span-6 stitch-panel rounded-2xl p-6 space-y-5 lg:sticky lg:top-20">
           <div className="flex items-start justify-between gap-4">
             <div className="space-y-1">
               <div className="text-xs text-slate-400">
@@ -293,7 +293,7 @@ export function LifeMapPage({ onNavigate }: LifeMapPageProps) {
             {selectedMilestone.description}
           </p>
 
-          <div className="p-4 rounded-lg bg-[#080D1C] border border-slate-800 space-y-1.5">
+          <div className="pt-4 border-t stitch-divider space-y-1.5">
             <div className="text-xs font-medium text-violet-300">
               Why This Milestone Fits Your Profile
             </div>
@@ -303,34 +303,36 @@ export function LifeMapPage({ onNavigate }: LifeMapPageProps) {
           </div>
 
           {/* Tasks */}
-          <div className="space-y-2.5">
+          <div className="pt-4 border-t stitch-divider space-y-2">
             <div className="text-xs font-medium text-slate-400">Milestone Action Tasks</div>
-            {selectedMilestone.tasks.map((task) => (
-              <button
-                key={task.id}
-                type="button"
-                disabled={updatingId === selectedMilestone.id}
-                onClick={() => toggleSubTask(selectedMilestone, task.id)}
-                className="w-full flex items-start gap-3 p-3 rounded-lg bg-[#080D1C] border border-slate-800 hover:border-slate-700 text-left transition-smooth"
-              >
-                {task.completed ? (
-                  <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
-                ) : (
-                  <Circle className="w-4 h-4 text-slate-500 shrink-0 mt-0.5" />
-                )}
-                <span
-                  className={`text-xs ${
-                    task.completed ? 'line-through text-slate-500' : 'text-slate-200'
-                  }`}
+            <div className="divide-y divide-slate-800/70">
+              {selectedMilestone.tasks.map((task) => (
+                <button
+                  key={task.id}
+                  type="button"
+                  disabled={updatingId === selectedMilestone.id}
+                  onClick={() => toggleSubTask(selectedMilestone, task.id)}
+                  className="w-full flex items-start gap-3 py-3 px-2 rounded-lg hover:bg-slate-800/35 text-left transition-smooth"
                 >
-                  {task.label}
-                </span>
-              </button>
-            ))}
+                  {task.completed ? (
+                    <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
+                  ) : (
+                    <Circle className="w-4 h-4 text-slate-500 shrink-0 mt-0.5" />
+                  )}
+                  <span
+                    className={`text-xs ${
+                      task.completed ? 'line-through text-slate-500' : 'text-slate-200'
+                    }`}
+                  >
+                    {task.label}
+                  </span>
+                </button>
+              ))}
+            </div>
           </div>
 
           {/* Connected Resources, Courses, Organizations */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-3 border-t border-slate-800/80">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4 border-t stitch-divider">
             <div className="space-y-1.5">
               <div className="text-xs font-medium text-slate-400">Related Courses</div>
               <ul className="space-y-1 text-xs text-slate-200">
@@ -341,7 +343,7 @@ export function LifeMapPage({ onNavigate }: LifeMapPageProps) {
               <button
                 type="button"
                 onClick={() => onNavigate('courses')}
-                className="text-xs text-blue-400 hover:text-blue-300 pt-1 inline-flex items-center gap-1"
+                className="text-xs text-blue-400 hover:text-blue-300 pt-1 inline-flex items-center gap-1 whitespace-nowrap"
               >
                 Explore Courses <ArrowRight className="w-3 h-3" />
               </button>
@@ -357,7 +359,7 @@ export function LifeMapPage({ onNavigate }: LifeMapPageProps) {
               <button
                 type="button"
                 onClick={() => onNavigate('organizations')}
-                className="text-xs text-blue-400 hover:text-blue-300 pt-1 inline-flex items-center gap-1"
+                className="text-xs text-blue-400 hover:text-blue-300 pt-1 inline-flex items-center gap-1 whitespace-nowrap"
               >
                 Find on Map <ArrowRight className="w-3 h-3" />
               </button>
@@ -365,7 +367,7 @@ export function LifeMapPage({ onNavigate }: LifeMapPageProps) {
           </div>
 
           {selectedMilestone.resources.length > 0 && (
-            <div className="pt-3 border-t border-slate-800/80 space-y-1.5">
+            <div className="pt-4 border-t stitch-divider space-y-1.5">
               <div className="text-xs font-medium text-slate-400 flex items-center gap-1.5">
                 <Calendar className="w-3.5 h-3.5" /> Key Resources
               </div>

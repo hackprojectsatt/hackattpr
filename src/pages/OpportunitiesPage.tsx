@@ -163,7 +163,7 @@ export function OpportunitiesPage({ onNavigate }: OpportunitiesPageProps) {
   return (
     <div className="space-y-8">
       {/* Grounded Live Research Console */}
-      <div className="surface-card rounded-xl p-6 sm:p-8 space-y-5">
+      <div className="stitch-panel rounded-2xl p-6 sm:p-8 space-y-5">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div className="space-y-1">
             <h2 className="font-display text-xl font-bold text-white">
@@ -178,7 +178,7 @@ export function OpportunitiesPage({ onNavigate }: OpportunitiesPageProps) {
           <button
             type="button"
             onClick={() => onNavigate('org-portal')}
-            className="px-3.5 py-2 rounded-lg border border-slate-700 hover:border-slate-500 text-xs font-medium text-slate-200 whitespace-nowrap shrink-0"
+            className="px-3.5 py-2 rounded-lg border border-slate-700 hover:border-slate-500 text-xs font-medium text-slate-200 transition-smooth whitespace-nowrap shrink-0"
           >
             Publish via Organization Portal
           </button>
@@ -331,16 +331,16 @@ export function OpportunitiesPage({ onNavigate }: OpportunitiesPageProps) {
       {/* Directory & Demo Listings */}
       <div className="space-y-4">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-          <div className="flex flex-wrap items-center gap-1.5">
+          <div className="inline-flex flex-wrap items-center gap-1 p-1 rounded-xl bg-[#070B17] border border-slate-800/90">
             {OPPORTUNITY_TYPES.map((t) => (
               <button
                 key={t.id}
                 type="button"
                 onClick={() => setTypeFilter(t.id)}
-                className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-smooth ${
+                className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-smooth whitespace-nowrap ${
                   typeFilter === t.id
                     ? 'bg-blue-600 text-white'
-                    : 'bg-[#0D1426] border border-slate-800 text-slate-300'
+                    : 'text-slate-300 hover:text-white'
                 }`}
               >
                 {t.label}
@@ -353,12 +353,12 @@ export function OpportunitiesPage({ onNavigate }: OpportunitiesPageProps) {
             value={searchFilter}
             onChange={(e) => setSearchFilter(e.target.value)}
             placeholder="Filter opportunities..."
-            className="px-3.5 py-2 rounded-lg bg-[#0D1426] border border-slate-800 focus:border-blue-500 focus:outline-none text-xs text-white w-full md:w-64"
+            className="px-3.5 py-2 rounded-xl bg-[#080D1C] border border-slate-800 focus:border-blue-500 focus:outline-none text-xs text-white w-full md:w-64"
           />
         </div>
 
         {reportNotice && (
-          <div className="p-3 rounded-lg bg-emerald-500/10 border border-emerald-500/40 text-xs text-emerald-200">
+          <div className="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/40 text-xs text-emerald-200">
             {reportNotice}
           </div>
         )}
@@ -369,7 +369,7 @@ export function OpportunitiesPage({ onNavigate }: OpportunitiesPageProps) {
             return (
               <div
                 key={opp.id}
-                className="surface-card rounded-xl p-6 flex flex-col justify-between space-y-4"
+                className="surface-card rounded-2xl p-6 flex flex-col justify-between space-y-4"
               >
                 <div className="space-y-3">
                   <div className="text-xs text-slate-400 flex flex-wrap items-center gap-1.5">

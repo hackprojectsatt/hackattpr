@@ -47,8 +47,16 @@ export async function analyzeStudentProfile(
 ): Promise<ProfileAnalysisResult> {
   const ai = getGeminiClient();
 
+  const isPakistanOrFree =
+    profile.country.toLowerCase().includes('pakistan') ||
+    profile.budget.toLowerCase().includes('free') ||
+    profile.budget.toLowerCase().includes('low') ||
+    profile.budget.toLowerCase().includes('minimal');
+
   const prompt = `Analyze this student's full profile and create a deep, realistic, individualized diagnostic.
-Avoid generic advice. Every recommendation must explicitly reference their specific background, constraints, location, weekly hours, budget, and ambitions.
+Avoid generic advice. Every recommendation must explicitly tell the student WHERE TO GO (exact types of places, incubators, university hubs, co-working spaces, or training campuses in ${profile.city}, ${profile.country}), WHICH COURSES TO TAKE, and WHICH EVENTS TO ATTEND (hackathons, meetups, workshops, tech talks, career fairs).
+
+${isPakistanOrFree ? 'IMPORTANT REGIONAL & FREE COURSE PRIORITY: Highlight **Bano Qabil Pakistan (Alkhidmat Foundation Pakistan — banoqabil.pk)** as a premier 100% FREE practical tech & digital skills program when recommending free courses (especially Web Development, Mobile Apps, Digital Marketing, Freelancing, Graphic Design, Python, Cybersecurity, or E-Commerce across Pakistan cities including Karachi, Lahore, Islamabad, Peshawar, and online).' : 'Also highlight Bano Qabil Pakistan (banoqabil.pk) if free foundational tech courses match their budget or remote learning track.'}
 
 Student Profile:
 - Name: ${profile.fullName}
@@ -73,7 +81,11 @@ Provide:
 4. 3–4 realistic career directions with clear reasoning on WHY each fits their profile and an entry path.
 5. 4–6 missing skills categorized by High, Medium, or Foundational priority, with why each gap matters.
 6. Resource & constraint assessment (how to work within their budget and ${profile.weeklyHours} hrs/week).
-7. 4–5 concrete immediate next steps they can execute this week.`;
+7. 4–5 concrete immediate next steps they can execute this week.
+8. A structured recommendedActionPlan telling the student explicitly:
+   - placesToGo (3–4 real categories/hubs or verified local institutions in ${profile.city}, ${profile.country} where they should physically go or connect)
+   - coursesToTake (3–5 specific courses aligned with ${profile.budget}, prioritizing Bano Qabil Pakistan for free IT/tech training when relevant)
+   - eventsToAttend (3–4 specific types of events, hackathons, developer meetups, startup demo days, or student seminars they should attend).`;
 
   const response = await withTransientRetry(() =>
     ai.models.generateContent({
@@ -81,7 +93,7 @@ Provide:
       contents: prompt,
     config: {
       systemInstruction:
-        'You are an expert student career strategist and academic mentor for SCALE MAP. Be practical, specific, encouraging, and honest about constraints.',
+        'You are an expert student career strategist and academic mentor for SCALE MAP. Give concrete, location-aware instructions: where the student should go, which courses they should complete (highlighting Bano Qabil Pakistan for free tech courses when relevant), and which events they should attend. Never fabricate fake URLs or unverified deadlines.',
       responseMimeType: 'application/json',
       responseSchema: {
         type: Type.OBJECT,
@@ -116,6 +128,54 @@ Provide:
           },
           resourceAssessment: { type: Type.STRING },
           immediateNextSteps: { type: Type.ARRAY, items: { type: Type.STRING } },
+          recommendedActionPlan: {
+            type: Type.OBJECT,
+            properties: {
+              placesToGo: {
+                type: Type.ARRAY,
+                items: {
+                  type: Type.OBJECT,
+                  properties: {
+                    placeName: { type: Type.STRING },
+                    placeType: { type: Type.STRING },
+                    cityOrArea: { type: Type.STRING },
+                    whyGoHere: { type: Type.STRING },
+                    howToEngage: { type: Type.STRING },
+                  },
+                  required: ['placeName', 'placeType', 'cityOrArea', 'whyGoHere', 'howToEngage'],
+                },
+              },
+              coursesToTake: {
+                type: Type.ARRAY,
+                items: {
+                  type: Type.OBJECT,
+                  properties: {
+                    courseTitle: { type: Type.STRING },
+                    provider: { type: Type.STRING },
+                    costType: { type: Type.STRING },
+                    whyTakeThis: { type: Type.STRING },
+                    gettingStarted: { type: Type.STRING },
+                  },
+                  required: ['courseTitle', 'provider', 'costType', 'whyTakeThis', 'gettingStarted'],
+                },
+              },
+              eventsToAttend: {
+                type: Type.ARRAY,
+                items: {
+                  type: Type.OBJECT,
+                  properties: {
+                    eventName: { type: Type.STRING },
+                    eventType: { type: Type.STRING },
+                    cadenceOrTiming: { type: Type.STRING },
+                    whyAttend: { type: Type.STRING },
+                    howToJoin: { type: Type.STRING },
+                  },
+                  required: ['eventName', 'eventType', 'cadenceOrTiming', 'whyAttend', 'howToJoin'],
+                },
+              },
+            },
+            required: ['placesToGo', 'coursesToTake', 'eventsToAttend'],
+          },
         },
         required: [
           'situationSummary',
@@ -125,6 +185,7 @@ Provide:
           'missingSkills',
           'resourceAssessment',
           'immediateNextSteps',
+          'recommendedActionPlan',
         ],
       },
     },
@@ -147,8 +208,17 @@ export async function generatePersonalizedRoadmap(
 ): Promise<RoadmapGenerationResult> {
   const ai = getGeminiClient();
 
+  const isPakistanOrFree =
+    profile.country.toLowerCase().includes('pakistan') ||
+    profile.budget.toLowerCase().includes('free') ||
+    profile.budget.toLowerCase().includes('low') ||
+    profile.budget.toLowerCase().includes('minimal');
+
   const prompt = `Build an actionable, personalized Life Map & Career Roadmap for ${profile.fullName}.
-Every single goal, skill, project, course type, organization type, opportunity, and milestone MUST include why it is relevant to this specific student (${profile.city}, ${profile.country}; ${profile.educationLevel}; ${profile.weeklyHours} hrs/week; budget: ${profile.budget}; style: ${profile.learningStyle}).
+Every single goal, skill, project, course, organization, event, and milestone MUST explicitly guide the student on:
+- WHERE TO GO in ${profile.city}, ${profile.country} (campuses, incubators, tech hubs, community chapters)
+- WHICH COURSES TO TAKE (matching budget: ${profile.budget}; ${isPakistanOrFree ? 'PROMINENTLY highlight **Bano Qabil Pakistan (Alkhidmat Foundation — banoqabil.pk)** as the #1 recommended free IT & tech skills program alongside targeted free courses' : 'include Bano Qabil Pakistan if free skills training fits'})
+- WHICH EVENTS TO ATTEND (hackathons, GDG/developer meetups, startup pitch nights, university workshops)
 
 Profile:
 - Interests: ${profile.interests.join(', ')}
@@ -165,11 +235,11 @@ Create:
 - Short-term (0-3 months), medium-term (3-12 months), and long-term (1-3 years) goals
 - Specific skills to learn (with estimated weeks calibrated to ${profile.weeklyHours} hrs/week)
 - Concrete portfolio projects to build
-- Recommended course topics/providers (within budget: ${profile.budget})
-- Types of organizations/communities/incubators to contact (including local context for ${profile.city}, ${profile.country})
-- Types of opportunities to explore
+- Recommended courses (within budget: ${profile.budget}${isPakistanOrFree ? ', putting Bano Qabil Pakistan first for free practical courses' : ''})
+- Places & organizations to visit or contact in ${profile.city}, ${profile.country}
+- Events, fellowships, hackathons, and opportunities to attend or apply to
 - 6–8 actionable weekly tasks for Week 1–2
-- 6 progressive Life Map milestones ordered from 0 (Current Position) to 5 (Launch/Capstone), each with description, whyRelevant, realistic targetDate (relative to ${new Date().toISOString().split('T')[0]}), 2–4 concrete tasks, resources, relatedOrgs, and relatedCourses. Do not invent fake URLs.`;
+- 6 progressive Life Map milestones ordered from 0 (Current Position) to 5 (Launch/Capstone), each with description, whyRelevant, realistic targetDate (relative to ${new Date().toISOString().split('T')[0]}), 2–4 concrete tasks (specifying places to go, courses to take, events to attend), resources, relatedOrgs, and relatedCourses. Do not invent fake URLs.`;
 
   const response = await withTransientRetry(() =>
     ai.models.generateContent({
@@ -177,7 +247,7 @@ Create:
       contents: prompt,
     config: {
       systemInstruction:
-        'You are the SCALE MAP Roadmap Architect. Generate structured, realistic, non-generic career roadmaps calibrated to the student’s actual time, budget, and location. Never fabricate fake URLs.',
+        'You are the SCALE MAP Roadmap Architect. Tell students clearly where to go, which courses to take (highlighting Bano Qabil Pakistan for free tech courses when relevant), and which events to attend, calibrated to their actual time, budget, and location. Never fabricate fake URLs.',
       responseMimeType: 'application/json',
       responseSchema: {
         type: Type.OBJECT,

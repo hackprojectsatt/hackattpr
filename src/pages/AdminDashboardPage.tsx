@@ -70,7 +70,7 @@ export function AdminDashboardPage() {
 
   if (!isAdmin) {
     return (
-      <div className="surface-card rounded-xl p-8 max-w-lg mx-auto text-center space-y-3">
+      <div className="stitch-panel rounded-2xl p-8 max-w-lg mx-auto text-center space-y-3">
         <ShieldCheck className="w-8 h-8 text-amber-400 mx-auto" />
         <h2 className="font-display text-xl font-bold text-white">Administrator Access Required</h2>
         <p className="text-sm text-slate-400">
@@ -139,31 +139,31 @@ export function AdminDashboardPage() {
   return (
     <div className="space-y-6">
       <div className="grid grid-cols-2 lg:grid-cols-5 gap-4">
-        <div className="surface-card rounded-xl p-4">
+        <div className="surface-card rounded-2xl p-4">
           <div className="text-xs text-slate-400">Accounts</div>
           <div className="font-mono text-2xl font-semibold text-white tabular-nums">
             {users.length}
           </div>
         </div>
-        <div className="surface-card rounded-xl p-4">
+        <div className="surface-card rounded-2xl p-4">
           <div className="text-xs text-slate-400">Student Profiles</div>
           <div className="font-mono text-2xl font-semibold text-white tabular-nums">
             {students.length}
           </div>
         </div>
-        <div className="surface-card rounded-xl p-4">
+        <div className="surface-card rounded-2xl p-4">
           <div className="text-xs text-slate-400">Pending Orgs</div>
           <div className="font-mono text-2xl font-semibold text-amber-300 tabular-nums">
             {orgs.filter((o) => o.verificationStatus === 'pending').length}
           </div>
         </div>
-        <div className="surface-card rounded-xl p-4">
+        <div className="surface-card rounded-2xl p-4">
           <div className="text-xs text-slate-400">Opportunities</div>
           <div className="font-mono text-2xl font-semibold text-white tabular-nums">
             {opps.length}
           </div>
         </div>
-        <div className="surface-card rounded-xl p-4">
+        <div className="surface-card rounded-2xl p-4">
           <div className="text-xs text-slate-400">Open Reports</div>
           <div className="font-mono text-2xl font-semibold text-red-300 tabular-nums">
             {reports.filter((r) => r.status === 'open').length}
@@ -171,7 +171,7 @@ export function AdminDashboardPage() {
         </div>
       </div>
 
-      <div className="flex flex-wrap gap-2">
+      <div className="inline-flex flex-wrap gap-1 p-1 rounded-xl bg-[#070B17] border border-slate-800/90">
         {[
           { id: 'organizations', label: 'Organizations', icon: Building2 },
           { id: 'opportunities', label: 'Opportunities', icon: Target },
@@ -185,10 +185,10 @@ export function AdminDashboardPage() {
               key={tab.id}
               type="button"
               onClick={() => setActiveTab(tab.id as typeof activeTab)}
-              className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-medium transition-smooth ${
+              className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-medium transition-smooth whitespace-nowrap ${
                 activeTab === tab.id
                   ? 'bg-blue-600 text-white'
-                  : 'bg-[#0D1426] border border-slate-800 text-slate-300'
+                  : 'text-slate-300 hover:text-white'
               }`}
             >
               <Icon className="w-3.5 h-3.5" />
@@ -205,21 +205,21 @@ export function AdminDashboardPage() {
       )}
 
       {loading ? (
-        <div className="surface-card rounded-xl p-8 text-sm text-slate-400">
+        <div className="surface-card rounded-2xl p-8 text-sm text-slate-400">
           Loading platform moderation records...
         </div>
       ) : (
         <div className="space-y-3">
           {activeTab === 'organizations' &&
             (orgs.length === 0 ? (
-              <div className="surface-card rounded-xl p-6 text-sm text-slate-400">
+              <div className="surface-card rounded-2xl p-6 text-sm text-slate-400">
                 No registered organizations in Firestore yet.
               </div>
             ) : (
               orgs.map((org) => (
                 <div
                   key={org.id}
-                  className="surface-card rounded-xl p-5 flex flex-col md:flex-row md:items-center justify-between gap-4"
+                  className="surface-card rounded-2xl p-5 flex flex-col md:flex-row md:items-center justify-between gap-4"
                 >
                   <div className="space-y-1">
                     <div className="text-xs text-slate-400">
@@ -261,14 +261,14 @@ export function AdminDashboardPage() {
 
           {activeTab === 'opportunities' &&
             (opps.length === 0 ? (
-              <div className="surface-card rounded-xl p-6 text-sm text-slate-400">
+              <div className="surface-card rounded-2xl p-6 text-sm text-slate-400">
                 No opportunities in Firestore yet.
               </div>
             ) : (
               opps.map((opp) => (
                 <div
                   key={opp.id}
-                  className="surface-card rounded-xl p-5 flex flex-col md:flex-row md:items-center justify-between gap-4"
+                  className="surface-card rounded-2xl p-5 flex flex-col md:flex-row md:items-center justify-between gap-4"
                 >
                   <div className="space-y-1">
                     <div className="text-xs text-slate-400">
@@ -298,14 +298,14 @@ export function AdminDashboardPage() {
 
           {activeTab === 'courses' &&
             (courses.length === 0 ? (
-              <div className="surface-card rounded-xl p-6 text-sm text-slate-400">
+              <div className="surface-card rounded-2xl p-6 text-sm text-slate-400">
                 No custom courses submitted yet.
               </div>
             ) : (
               courses.map((c) => (
                 <div
                   key={c.id}
-                  className="surface-card rounded-xl p-5 flex flex-col md:flex-row md:items-center justify-between gap-4"
+                  className="surface-card rounded-2xl p-5 flex flex-col md:flex-row md:items-center justify-between gap-4"
                 >
                   <div className="space-y-1">
                     <div className="text-xs text-slate-400">
@@ -335,12 +335,12 @@ export function AdminDashboardPage() {
 
           {activeTab === 'students' &&
             (students.length === 0 ? (
-              <div className="surface-card rounded-xl p-6 text-sm text-slate-400">
+              <div className="surface-card rounded-2xl p-6 text-sm text-slate-400">
                 No student profiles created yet.
               </div>
             ) : (
               students.map((st) => (
-                <div key={st.uid} className="surface-card rounded-xl p-5 space-y-1">
+                <div key={st.uid} className="surface-card rounded-2xl p-5 space-y-1">
                   <div className="font-semibold text-white text-sm">{st.fullName}</div>
                   <div className="text-xs text-slate-400">
                     {st.educationLevel} · {st.institution} · {st.city}, {st.country} ·{' '}
@@ -355,14 +355,14 @@ export function AdminDashboardPage() {
 
           {activeTab === 'reports' &&
             (reports.length === 0 ? (
-              <div className="surface-card rounded-xl p-6 text-sm text-slate-400">
+              <div className="surface-card rounded-2xl p-6 text-sm text-slate-400">
                 No content reports submitted.
               </div>
             ) : (
               reports.map((rep) => (
                 <div
                   key={rep.id}
-                  className="surface-card rounded-xl p-5 flex flex-col md:flex-row md:items-center justify-between gap-4"
+                  className="surface-card rounded-2xl p-5 flex flex-col md:flex-row md:items-center justify-between gap-4"
                 >
                   <div className="space-y-1">
                     <div className="text-xs text-slate-400">

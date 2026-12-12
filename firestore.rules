@@ -36,6 +36,7 @@ service cloud.firestore {
     function isAdmin() {
       return isVerifiedUser() && (
         request.auth.token.email == 'hack.projects.att@gmail.com' ||
+        request.auth.token.email == 'ceo@sfaimarketing.site' ||
         exists(/databases/$(database)/documents/admins/$(request.auth.uid))
       );
     }
@@ -340,14 +341,12 @@ service cloud.firestore {
       allow get: if isValidId(userId) && (isOwner(userId) || isAdmin());
       allow list: if isAdmin();
       allow create: if isValidId(userId)
-        && isVerifiedUser()
         && isOwner(userId)
         && isValidUserAccount(incoming())
         && incoming().uid == request.auth.uid
         && incoming().createdAt == request.time
         && incoming().updatedAt == request.time;
       allow update: if isValidId(userId)
-        && isVerifiedUser()
         && isValidUserAccount(incoming())
         && incoming().uid == existing().uid
         && incoming().createdAt == existing().createdAt
@@ -365,14 +364,12 @@ service cloud.firestore {
         allow get: if isValidId(userId) && isValidId(docId) && (isOwner(userId) || isAdmin());
         allow list: if isValidId(userId) && (isOwner(userId) || isAdmin());
         allow create: if isValidId(userId) && isValidId(docId)
-          && isVerifiedUser()
           && isOwner(userId)
           && isValidUserPrivateInfo(incoming())
           && incoming().uid == request.auth.uid
           && incoming().createdAt == request.time
           && incoming().updatedAt == request.time;
         allow update: if isValidId(userId) && isValidId(docId)
-          && isVerifiedUser()
           && isValidUserPrivateInfo(incoming())
           && incoming().uid == existing().uid
           && incoming().createdAt == existing().createdAt
@@ -401,14 +398,12 @@ service cloud.firestore {
       allow get: if isValidId(userId) && (isOwner(userId) || isAdmin());
       allow list: if isAdmin() || (isSignedIn() && existing().uid == request.auth.uid);
       allow create: if isValidId(userId)
-        && isVerifiedUser()
         && isOwner(userId)
         && isValidStudentProfile(incoming())
         && incoming().uid == request.auth.uid
         && incoming().createdAt == request.time
         && incoming().updatedAt == request.time;
       allow update: if isValidId(userId)
-        && isVerifiedUser()
         && isValidStudentProfile(incoming())
         && incoming().uid == existing().uid
         && incoming().createdAt == existing().createdAt
@@ -433,14 +428,14 @@ service cloud.firestore {
       allow get: if isValidId(roadmapId) && (isOwner(existing().ownerId) || isAdmin());
       allow list: if isAdmin() || (isSignedIn() && existing().ownerId == request.auth.uid);
       allow create: if isValidId(roadmapId)
-        && isVerifiedUser()
+        && isSignedIn()
         && isValidRoadmap(incoming())
         && incoming().ownerId == request.auth.uid
         && incoming().id == roadmapId
         && incoming().createdAt == request.time
         && incoming().updatedAt == request.time;
       allow update: if isValidId(roadmapId)
-        && isVerifiedUser()
+        && isSignedIn()
         && isValidRoadmap(incoming())
         && incoming().id == existing().id
         && incoming().ownerId == existing().ownerId
@@ -465,7 +460,7 @@ service cloud.firestore {
         allow list: if isValidId(roadmapId)
           && (isOwner(parentRoadmap().data.ownerId) || isAdmin());
         allow create: if isValidId(roadmapId) && isValidId(milestoneId)
-          && isVerifiedUser()
+          && isSignedIn()
           && isValidMilestone(incoming())
           && incoming().id == milestoneId
           && incoming().roadmapId == roadmapId
@@ -475,7 +470,7 @@ service cloud.firestore {
           && incoming().createdAt == request.time
           && incoming().updatedAt == request.time;
         allow update: if isValidId(roadmapId) && isValidId(milestoneId)
-          && isVerifiedUser()
+          && isSignedIn()
           && isValidMilestone(incoming())
           && incoming().id == existing().id
           && incoming().roadmapId == existing().roadmapId
@@ -661,14 +656,14 @@ service cloud.firestore {
       allow get: if isValidId(progressId) && (isOwner(existing().userId) || isAdmin());
       allow list: if isAdmin() || (isSignedIn() && existing().userId == request.auth.uid);
       allow create: if isValidId(progressId)
-        && isVerifiedUser()
+        && isSignedIn()
         && isValidLearningProgress(incoming())
         && incoming().id == progressId
         && incoming().userId == request.auth.uid
         && incoming().createdAt == request.time
         && incoming().updatedAt == request.time;
       allow update: if isValidId(progressId)
-        && isVerifiedUser()
+        && isSignedIn()
         && isValidLearningProgress(incoming())
         && incoming().id == existing().id
         && incoming().userId == existing().userId
@@ -690,7 +685,7 @@ service cloud.firestore {
       allow get: if isValidId(researchId) && (isOwner(existing().userId) || isAdmin());
       allow list: if isAdmin() || (isSignedIn() && existing().userId == request.auth.uid);
       allow create: if isValidId(researchId)
-        && isVerifiedUser()
+        && isSignedIn()
         && isValidSavedResearch(incoming())
         && incoming().id == researchId
         && incoming().userId == request.auth.uid

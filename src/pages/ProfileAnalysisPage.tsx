@@ -1,5 +1,17 @@
 import { useState } from 'react';
-import { AlertCircle, ArrowRight, Compass, Loader2, RefreshCw, Sparkles, Target } from 'lucide-react';
+import {
+  AlertCircle,
+  ArrowRight,
+  Calendar,
+  Compass,
+  ExternalLink,
+  GraduationCap,
+  Loader2,
+  MapPin,
+  RefreshCw,
+  Sparkles,
+  Target,
+} from 'lucide-react';
 import { doc, serverTimestamp, setDoc, updateDoc, writeBatch } from 'firebase/firestore';
 import { useAuth } from '../context/AuthContext.tsx';
 import { analyzeStudentProfileApi, generateRoadmapApi } from '../lib/api.ts';
@@ -369,6 +381,190 @@ export function ProfileAnalysisPage({ onNavigate }: ProfileAnalysisPageProps) {
               </div>
             </div>
           </div>
+
+          {/* Personalized Action Path: Where to Go, Courses to Take, Events to Attend */}
+          {latestAnalysis.recommendedActionPlan && (
+            <section className="space-y-4">
+              <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+                <div className="space-y-1">
+                  <h3 className="font-display text-lg font-bold text-white">
+                    Your Concrete Action Path: Where to Go, Courses & Events
+                  </h3>
+                  <p className="text-xs text-slate-400">
+                    Step-by-step hubs to visit, free and targeted courses to enroll in, and events
+                    to attend based on your city, goals, and budget.
+                  </p>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
+                {/* 1. Places to Go */}
+                <div className="surface-card rounded-2xl p-6 space-y-4">
+                  <div className="flex items-center justify-between gap-3">
+                    <div className="flex items-center gap-2">
+                      <MapPin className="w-4 h-4 text-blue-400 shrink-0" />
+                      <h4 className="font-display text-base font-semibold text-white">
+                        Places to Go
+                      </h4>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => onNavigate('organizations')}
+                      className="text-xs text-blue-400 hover:text-blue-300 whitespace-nowrap shrink-0"
+                    >
+                      Explore Map
+                    </button>
+                  </div>
+
+                  {latestAnalysis.recommendedActionPlan.placesToGo.length === 0 ? (
+                    <p className="text-xs text-slate-400">
+                      Re-run profile analysis to load recommended campuses, incubators, and local hubs.
+                    </p>
+                  ) : (
+                    <div className="divide-y divide-slate-800/70">
+                      {latestAnalysis.recommendedActionPlan.placesToGo.map((place, idx) => (
+                        <div key={idx} className="py-3.5 first:pt-0 last:pb-0 space-y-1.5">
+                          <div className="font-semibold text-sm text-white">{place.placeName}</div>
+                          <div className="text-xs text-slate-400">
+                            {place.placeType} <span aria-hidden="true">·</span> {place.cityOrArea}
+                          </div>
+                          <p className="text-xs text-slate-300 leading-relaxed">{place.whyGoHere}</p>
+                          <div className="text-xs text-blue-300 leading-relaxed">
+                            Next step: <span className="text-slate-200">{place.howToEngage}</span>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </div>
+
+                {/* 2. Courses to Take (highlighting Bano Qabil Pakistan) */}
+                <div className="surface-card rounded-2xl p-6 space-y-4">
+                  <div className="flex items-center justify-between gap-3">
+                    <div className="flex items-center gap-2">
+                      <GraduationCap className="w-4 h-4 text-emerald-400 shrink-0" />
+                      <h4 className="font-display text-base font-semibold text-white">
+                        Courses to Take
+                      </h4>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => onNavigate('courses')}
+                      className="text-xs text-emerald-300 hover:text-emerald-200 whitespace-nowrap shrink-0"
+                    >
+                      Course Discovery
+                    </button>
+                  </div>
+
+                  {/* Highlighted Bano Qabil Free Program Callout */}
+                  <div className="pb-3.5 border-b stitch-divider space-y-1.5">
+                    <div className="text-xs font-medium text-emerald-300">
+                      Featured Free Track · Bano Qabil Pakistan
+                    </div>
+                    <p className="text-xs text-slate-300 leading-relaxed">
+                      Looking for 100% free IT, Web/App Dev, Freelancing, or Digital Skills training
+                      in Pakistan? Check Bano Qabil by Alkhidmat Foundation.
+                    </p>
+                    <a
+                      href="https://banoqabil.pk"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-300 hover:text-emerald-200 whitespace-nowrap"
+                    >
+                      Visit banoqabil.pk <ExternalLink className="w-3 h-3" />
+                    </a>
+                  </div>
+
+                  {latestAnalysis.recommendedActionPlan.coursesToTake.length === 0 ? (
+                    <p className="text-xs text-slate-400">
+                      Re-run profile analysis to load course recommendations tailored to your goals.
+                    </p>
+                  ) : (
+                    <div className="divide-y divide-slate-800/70">
+                      {latestAnalysis.recommendedActionPlan.coursesToTake.map((course, idx) => {
+                        const isBanoQabil =
+                          course.courseTitle.toLowerCase().includes('bano qabil') ||
+                          course.provider.toLowerCase().includes('bano qabil') ||
+                          course.provider.toLowerCase().includes('alkhidmat');
+                        return (
+                          <div key={idx} className="py-3.5 first:pt-0 last:pb-0 space-y-1.5">
+                            <div className="font-semibold text-sm text-white">
+                              {course.courseTitle}
+                            </div>
+                            <div className="text-xs text-slate-400">
+                              <span className={isBanoQabil ? 'text-emerald-300 font-medium' : ''}>
+                                {course.provider}
+                              </span>{' '}
+                              <span aria-hidden="true">·</span>{' '}
+                              <span className={isBanoQabil ? 'text-emerald-300 font-medium' : 'text-slate-300'}>
+                                {course.costType}
+                              </span>
+                            </div>
+                            <p className="text-xs text-slate-300 leading-relaxed">
+                              {course.whyTakeThis}
+                            </p>
+                            <div className="text-xs text-blue-300 leading-relaxed">
+                              How to start: <span className="text-slate-200">{course.gettingStarted}</span>
+                            </div>
+                            {isBanoQabil && (
+                              <a
+                                href="https://banoqabil.pk"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-300 hover:text-emerald-200 pt-0.5 whitespace-nowrap"
+                              >
+                                Apply via Bano Qabil Pakistan <ExternalLink className="w-3 h-3" />
+                              </a>
+                            )}
+                          </div>
+                        );
+                      })}
+                    </div>
+                  )}
+                </div>
+
+                {/* 3. Events to Attend */}
+                <div className="surface-card rounded-2xl p-6 space-y-4">
+                  <div className="flex items-center justify-between gap-3">
+                    <div className="flex items-center gap-2">
+                      <Calendar className="w-4 h-4 text-violet-400 shrink-0" />
+                      <h4 className="font-display text-base font-semibold text-white">
+                        Events to Attend
+                      </h4>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => onNavigate('opportunities')}
+                      className="text-xs text-violet-300 hover:text-violet-200 whitespace-nowrap shrink-0"
+                    >
+                      Opportunities
+                    </button>
+                  </div>
+
+                  {latestAnalysis.recommendedActionPlan.eventsToAttend.length === 0 ? (
+                    <p className="text-xs text-slate-400">
+                      Re-run profile analysis to load hackathons, workshops, and networking events.
+                    </p>
+                  ) : (
+                    <div className="divide-y divide-slate-800/70">
+                      {latestAnalysis.recommendedActionPlan.eventsToAttend.map((ev, idx) => (
+                        <div key={idx} className="py-3.5 first:pt-0 last:pb-0 space-y-1.5">
+                          <div className="font-semibold text-sm text-white">{ev.eventName}</div>
+                          <div className="text-xs text-slate-400">
+                            {ev.eventType} <span aria-hidden="true">·</span> {ev.cadenceOrTiming}
+                          </div>
+                          <p className="text-xs text-slate-300 leading-relaxed">{ev.whyAttend}</p>
+                          <div className="text-xs text-violet-300 leading-relaxed">
+                            How to join: <span className="text-slate-200">{ev.howToJoin}</span>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              </div>
+            </section>
+          )}
 
           {/* Career Directions */}
           <div className="surface-card rounded-2xl p-6 space-y-4">

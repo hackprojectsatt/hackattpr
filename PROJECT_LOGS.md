@@ -8,9 +8,10 @@ This document catalogs every file, backend endpoint, database collection, securi
 
 SCALE MAP has a full Node.js + Express + TypeScript backend in two coordinated places:
 
-1. **Unified Full-Stack Entrypoint (`/server.ts`)**
-   - Runs on port `3000` (`npm run dev` via `tsx server.ts`, or `npm start` via `node server.ts`).
-   - Mounts all `/api/*` backend routes from `/backend/src/app.ts` first, and serves the Vite dev server (in development) or compiled `/dist` React SPA (in production).
+1. **Unified Full-Stack Entrypoint (`/server.ts`) & Vercel Serverless Entry (`/api/index.ts`)**
+   - `/server.ts` runs on port `3000` (`npm run dev` via `tsx server.ts`, or `npm start` via `node server.ts`).
+   - `/api/index.ts` exports the Express backend as a Vercel Serverless Function configured via `/vercel.json`.
+   - Both mount all `/api/*` backend routes from `/backend/src/app.ts` first, while `/server.ts` serves Vite dev / compiled `/dist` SPA.
 2. **Standalone Cloud Run Backend (`/backend/`)**
    - `/backend/src/server.ts` — Standalone Express entrypoint (`PORT=8080`)
    - `/backend/src/app.ts` — Express middleware, security headers, CORS, `/api` router mount
@@ -88,15 +89,17 @@ SCALE MAP has a full Node.js + Express + TypeScript backend in two coordinated p
 - **Fix 2 — Gemini Latency & Error Handling (`geminiService.ts`, `aiController.ts`, `researchController.ts`)**: Switched text/JSON roadmap generation to `gemini-3.5-flash-lite` with transient retry logic (reducing response time from ~45–90s to ~10–15s) and added clear HTTP `401` / `403` / `429` error handling.
 - **Fix 3 — Stitch UI Upgrade & Repo Documentation (`index.css`, `AppShell.tsx`, `LandingPage.tsx`, `DashboardPage.tsx`, `ProfileAnalysisPage.tsx`)**: Added Stitch-inspired surface tokens, subtle radial backdrop hierarchy, 5-stage Life Map visual progression card, crisp hairline dividers, progress bars, loading/retry states, updated `.gitignore`, and created `PROJECT_LOGS.md`.
 - **Fix 4 — Vercel Serverless & GitHub Deployment Support (`/api/index.ts`, `/vercel.json`, `backend/src/config/env.ts`, `src/lib/api.ts`)**: Added Vercel Serverless Express entrypoint (`/api/index.ts`), SPA & `/api/*` rewrites (`vercel.json` with `maxDuration: 60` and `firebase-applet-config.json` bundled), and automatic Vercel preview/production CORS support.
+- **Fix 5 — Concrete Action Paths, Bano Qabil Spotlight & Email/Admin Auth (`geminiService.ts`, `ProfileAnalysisPage.tsx`, `CoursesPage.tsx`, `AuthContext.tsx`, `AuthPage.tsx`, `firestore.rules`, `env.ts`)**: Added `recommendedActionPlan` (`placesToGo`, `coursesToTake`, `eventsToAttend`) in Gemini profile diagnostics, prominently featured **Bano Qabil Pakistan (`banoqabil.pk`)** for 100% free tech courses, added Firebase Email/Password sign-up/sign-in/reset/verification, and added `ceo@sfaimarketing.site` to the verified admin allowlist (zero hardcoded passwords).
+- **Fix 6 — Complete Stitch UI Unification Across All 17 Views (`src/index.css`, all `/src/pages/*.tsx`)**: Added Stitch atmospheric dot-grid canvas, specular `stitch-panel` borders, unified `rounded-2xl` surface hierarchy, segmented filter controls, and clean hairline-divided data lists across every workspace screen.
 
 ---
 
 ## 5. Why GitHub Only Showed `README.md` & How to Push Everything
 
-This AI Studio environment is not directly logged into your GitHub account (`git` is not initialized inside the container). If you created a new GitHub repository with only `README.md`, none of the local AI Studio files are in that repo yet until you export/push them:
+This AI Studio environment is not directly logged into your GitHub account (`git` is not initialized inside the container), so edits made here—including **`PROJECT_LOGS.md`**—remain in your AI Studio workspace until you sync them:
 
-1. **Option A (AI Studio GitHub Sync / Download)**:
-   - Use AI Studio's **Download / Export** or **Push to GitHub** menu to sync the entire workspace folder (not just `README.md`) to your repository.
+1. **Option A (AI Studio Top-Bar `GitHub` Button — Fastest)**:
+   - Click the **GitHub** button in the top toolbar of AI Studio (next to `Versions`) to connect your repository and push **all** workspace files (including `PROJECT_LOGS.md`, `src/`, `backend/`, `api/`, `vercel.json`, and `README.md`).
 2. **Option B (Push via Local Terminal / Git CLI)**:
    ```bash
    # Inside your downloaded project folder:
@@ -120,7 +123,7 @@ Once pushed to GitHub and connected to Vercel:
    - `VITE_GOOGLE_MAPS_API_KEY` — Browser key for Google Maps JS API
    - `GOOGLE_MAPS_SERVER_API_KEY` — Server key for Google Places API (New)
    - `FIREBASE_PROJECT_ID` — `gen-lang-client-0072254736`
-   - `ADMIN_EMAILS` — `hack.projects.att@gmail.com`
+   - `ADMIN_EMAILS` — `hack.projects.att@gmail.com,ceo@sfaimarketing.site`
 2. **Authorize Your Vercel Domain in Firebase**:
    - Open **Firebase Console → Authentication → Settings → Authorized domains** and add your `*.vercel.app` domain so Google Sign-In works on Vercel.
 3. **Redeploy** in Vercel after saving Environment Variables so `VITE_*` browser variables and serverless secrets take effect.

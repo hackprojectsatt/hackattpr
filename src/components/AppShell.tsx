@@ -72,10 +72,49 @@ const ROUTE_TITLES: Record<PageRoute, string> = {
 };
 
 export function AppShell({ currentRoute, onNavigate, children }: AppShellProps) {
-  const { firebaseUser, userAccount, isAdmin, logout } = useAuth();
+  const {
+    firebaseUser,
+    userAccount,
+    isAdmin,
+    logout,
+    resendVerificationEmail,
+    reloadVerificationStatus,
+  } = useAuth();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [verifMsg, setVerifMsg] = useState<string | null>(null);
+  const [verifBusy, setVerifBusy] = useState(false);
 
   const visibleItems = NAV_ITEMS.filter((item) => !item.adminOnly || isAdmin);
+
+  const handleResendVerif = async () => {
+    setVerifBusy(true);
+    setVerifMsg(null);
+    try {
+      await resendVerificationEmail();
+      setVerifMsg('Verification email sent. Check your inbox and click Refresh Status.');
+    } catch (err) {
+      setVerifMsg(err instanceof Error ? err.message : 'Unable to send verification email.');
+    } finally {
+      setVerifBusy(false);
+    }
+  };
+
+  const handleRefreshVerif = async () => {
+    setVerifBusy(true);
+    setVerifMsg(null);
+    try {
+      const ok = await reloadVerificationStatus();
+      setVerifMsg(
+        ok
+          ? 'Email verified! Your permissions have been refreshed.'
+          : 'Email not yet verified. Open the verification link in your inbox, then click Refresh Status.'
+      );
+    } catch (err) {
+      setVerifMsg(err instanceof Error ? err.message : 'Unable to refresh verification status.');
+    } finally {
+      setVerifBusy(false);
+    }
+  };
 
   const renderNavGroup = (group: NavItem['group'], heading: string) => {
     const items = visibleItems.filter((i) => i.group === group);
@@ -245,7 +284,38 @@ export function AppShell({ currentRoute, onNavigate, children }: AppShellProps) 
           </div>
         </header>
 
-        <main className="flex-1 p-4 sm:p-6 lg:p-8 max-w-[1320px] w-full mx-auto">
+        <main className="flex-1 p-4 sm:p-6 lg:p-8 max-w-[1320px] w-full mx-auto space-y-6">
+          {firebaseUser && !firebaseUser.emailVerified && (
+            <div className="surface-card rounded-2xl p-4 border-amber-500/35 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
+              <div className="space-y-0.5">
+                <div className="font-semibold text-amber-300">
+                  Email verification pending ({firebaseUser.email})
+                </div>
+                <p className="text-slate-300">
+                  {verifMsg ||
+                    'Verify your email address via your inbox link to unlock Admin privileges and publish organization records.'}
+                </p>
+              </div>
+              <div className="flex items-center gap-2 shrink-0">
+                <button
+                  type="button"
+                  disabled={verifBusy}
+                  onClick={() => void handleResendVerif()}
+                  className="px-3 py-1.5 rounded-lg border border-slate-700 hover:border-slate-500 text-slate-200 font-medium whitespace-nowrap"
+                >
+                  Resend Email
+                </button>
+                <button
+                  type="button"
+                  disabled={verifBusy}
+                  onClick={() => void handleRefreshVerif()}
+                  className="px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white font-medium whitespace-nowrap"
+                >
+                  Refresh Status
+                </button>
+              </div>
+            </div>
+          )}
           {children}
         </main>
       </div>
